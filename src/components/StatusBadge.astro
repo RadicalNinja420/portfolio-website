@@ -1,0 +1,29 @@
+---
+import { projectStatusLabel } from "../lib/format";
+import type { Project } from "../lib/schemas";
+
+interface Props {
+  status: Project["status"];
+  nda?: boolean;
+}
+
+const { status, nda = false } = Astro.props;
+
+// Filled dot: exists and works. Ring: not finished. Dashed ring: not started.
+const dot = {
+  live: "bg-accent",
+  built: "bg-ink",
+  prototype: "bg-ink",
+  done: "bg-ink-muted",
+  "in-progress": "border-[1.5px] border-accent",
+  planned: "border-[1.5px] border-dashed border-ink-muted",
+}[status];
+---
+
+<span class="inline-flex items-center gap-x-3 text-xs font-medium text-ink-muted">
+  <span class="inline-flex items-center gap-1.5">
+    <span class:list={["size-2 rounded-full", dot]} aria-hidden="true"></span>
+    {projectStatusLabel[status]}
+  </span>
+  {nda && <span>Under NDA</span>}
+</span>

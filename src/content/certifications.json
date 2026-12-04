@@ -1,0 +1,42 @@
+[
+  {
+    "id": "comptia-itf",
+    "name": "CompTIA IT Fundamentals (ITF+)",
+    "issuer": "CompTIA",
+    "kind": "certification",
+    "status": "completed",
+    "todo": ["Year earned?"]
+  },
+  {
+    "id": "project-management-cert",
+    "name": "Project Management Certification",
+    "kind": "certification",
+    "status": "completed",
+    "date": "2024-12",
+    "todo": ["Who issued it? Exact certificate name?"]
+  },
+  {
+    "id": "soc-masterclass",
+    "name": "SOC Level 1 & 2 masterclass",
+    "kind": "course",
+    "status": "completed",
+    "todo": [
+      "Provider and year?",
+      "Which tools did it use hands-on (e.g. a SIEM like Splunk or Sentinel)? If any, they can become skills with depth \"study\"."
+    ]
+  },
+  {
+    "id": "foundations-of-cybersecurity",
+    "name": "Foundations of Cybersecurity",
+    "kind": "training",
+    "status": "completed",
+    "todo": ["Provider and year?"]
+  },
+  {
+    "id": "ai-masterclass",
+    "name": "AI Masterclass certificate",
+    "kind": "certification",
+    "status": "in-progress",
+    "todo": ["Provider? Expected completion date?"]
+  }
+]

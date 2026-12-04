@@ -1,0 +1,23 @@
+[
+  {
+    "id": "soc-analyst",
+    "order": 1,
+    "button": "Try a SOC Analyst job",
+    "title": "SOC Analyst (L1/L2)",
+    "text": "SOC Analyst (L1/L2) · Dubai, UAE\n\nWe're a managed security services provider in Dubai looking for a SOC Analyst to join our 24/7 security operations centre.\n\nWhat you'll do\n- Monitor and triage security alerts in our SIEM (Splunk and Microsoft Sentinel).\n- Investigate phishing emails reported by clients and check SPF, DKIM and DMARC results.\n- Run first-line incident response and escalate confirmed incidents to L3.\n- Map detections and incidents to MITRE ATT&CK.\n- Write KQL and SPL queries to hunt for suspicious activity.\n- Work with EDR tools such as CrowdStrike Falcon to contain endpoints.\n- Use threat intelligence to enrich indicators.\n- Automate repetitive tasks with Python or PowerShell.\n\nWhat we're looking for\n- 1–3 years in a SOC or similar security role.\n- Good understanding of networking (TCP/IP), Windows and Linux.\n- Familiar with ISO 27001, NIST CSF and the UAE Information Assurance standard.\n- CompTIA Security+, CySA+ or CEH preferred.\n- Clear communication skills in English. Arabic is a plus."
+  },
+  {
+    "id": "automation-engineer",
+    "order": 2,
+    "button": "Try an n8n / Automation job",
+    "title": "Automation Engineer (n8n / AI workflows)",
+    "text": "Automation Engineer (n8n / AI workflows) · Dubai\n\nA growing e-commerce company in Dubai is hiring an Automation Engineer to build and run our internal workflows.\n\nResponsibilities\n- Design and maintain workflow automation in n8n, replacing older Zapier and Make.com scenarios.\n- Integrate internal tools through REST APIs and webhooks.\n- Build AI agents that classify support tickets and draft replies using LLMs: the OpenAI API, and local models through Ollama for sensitive data.\n- Store workflow data in PostgreSQL and keep the stack running in Docker.\n- Add retrieval-augmented generation (RAG) over our help-centre articles.\n- Write small scripts in JavaScript or Python when a built-in node isn't enough.\n- Document every workflow so others can maintain it.\n\nRequirements\n- 2+ years building automations or integrations.\n- Strong JavaScript. TypeScript is a plus.\n- Experience with Git and CI/CD.\n- Comfortable explaining technical work to non-technical teams."
+  },
+  {
+    "id": "dotnet-developer",
+    "order": 3,
+    "button": "Try a .NET Developer job",
+    "title": ".NET Developer",
+    "text": ".NET Developer · Dubai\n\nWe build line-of-business web applications for clients across the UAE and need a .NET Developer to join a small team.\n\nYou will\n- Build and maintain web applications in C# with ASP.NET Core MVC and Web API.\n- Design RESTful APIs used by Angular and React front ends.\n- Write efficient SQL against SQL Server, using Entity Framework.\n- Deploy to Microsoft Azure through CI/CD pipelines.\n- Containerise services with Docker and move parts of a monolith to microservices.\n- Write unit tests and take part in code reviews.\n\nYou have\n- 3+ years of professional C# / .NET experience.\n- Good JavaScript or TypeScript, HTML and CSS.\n- Experience with Git.\n- Knowledge of secure coding and the OWASP Top 10.\n- Clear written and spoken English."
+  }
+]

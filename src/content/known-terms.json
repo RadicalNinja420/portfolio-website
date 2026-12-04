@@ -1,0 +1,706 @@
+[
+  {
+    "id": "golang",
+    "label": "Go",
+    "aliases": ["golang", "go language", "go programming"],
+    "category": "development"
+  },
+  { "id": "rust", "label": "Rust", "aliases": ["rust"], "category": "development" },
+  { "id": "ruby", "label": "Ruby", "aliases": ["ruby"], "category": "development" },
+  {
+    "id": "ruby-on-rails",
+    "label": "Ruby on Rails",
+    "aliases": ["ruby on rails", "rails"],
+    "category": "development"
+  },
+  { "id": "php", "label": "PHP", "aliases": ["php"], "category": "development" },
+  { "id": "laravel", "label": "Laravel", "aliases": ["laravel"], "category": "development" },
+  { "id": "kotlin", "label": "Kotlin", "aliases": ["kotlin"], "category": "development" },
+  { "id": "swift", "label": "Swift", "exactCase": ["Swift", "SwiftUI"], "category": "development" },
+  { "id": "scala", "label": "Scala", "aliases": ["scala"], "category": "development" },
+  { "id": "perl", "label": "Perl", "aliases": ["perl"], "category": "development" },
+  {
+    "id": "flutter",
+    "label": "Flutter / Dart",
+    "aliases": ["flutter", "dart"],
+    "category": "development"
+  },
+  {
+    "id": "angular",
+    "label": "Angular",
+    "aliases": ["angular", "angularjs"],
+    "category": "development"
+  },
+  {
+    "id": "vue",
+    "label": "Vue",
+    "aliases": ["vue", "vue.js", "vuejs", "nuxt"],
+    "category": "development"
+  },
+  {
+    "id": "svelte",
+    "label": "Svelte",
+    "aliases": ["svelte", "sveltekit"],
+    "category": "development"
+  },
+  {
+    "id": "nextjs",
+    "label": "Next.js",
+    "aliases": ["next.js", "nextjs"],
+    "category": "development"
+  },
+  { "id": "django", "label": "Django", "aliases": ["django"], "category": "development" },
+  { "id": "flask", "label": "Flask", "aliases": ["flask"], "category": "development" },
+  { "id": "fastapi", "label": "FastAPI", "aliases": ["fastapi"], "category": "development" },
+  {
+    "id": "spring-boot",
+    "label": "Spring Boot",
+    "aliases": ["spring boot", "spring framework"],
+    "category": "development"
+  },
+  { "id": "graphql", "label": "GraphQL", "aliases": ["graphql"], "category": "development" },
+  { "id": "grpc", "label": "gRPC", "aliases": ["grpc"], "category": "development" },
+  {
+    "id": "microservices",
+    "label": "Microservices",
+    "aliases": ["microservices", "microservice architecture"],
+    "category": "development"
+  },
+  {
+    "id": "ios",
+    "label": "iOS development",
+    "aliases": ["ios development", "ios"],
+    "category": "development"
+  },
+  { "id": "android", "label": "Android", "aliases": ["android"], "category": "development" },
+  {
+    "id": "react-native",
+    "label": "React Native",
+    "aliases": ["react native"],
+    "category": "development"
+  },
+  { "id": "matlab", "label": "MATLAB", "aliases": ["matlab"], "category": "development" },
+  { "id": "selenium", "label": "Selenium", "aliases": ["selenium"], "category": "development" },
+  {
+    "id": "salesforce",
+    "label": "Salesforce",
+    "aliases": ["salesforce", "apex"],
+    "category": "development"
+  },
+  { "id": "sap", "label": "SAP", "aliases": ["sap", "abap"], "category": "development" },
+  {
+    "id": "servicenow",
+    "label": "ServiceNow",
+    "aliases": ["servicenow"],
+    "category": "development"
+  },
+  {
+    "id": "dynamics-365",
+    "label": "Dynamics 365",
+    "aliases": ["dynamics 365", "dynamics crm"],
+    "category": "development"
+  },
+
+  {
+    "id": "postgresql",
+    "label": "PostgreSQL",
+    "aliases": ["postgresql", "postgres"],
+    "category": "data"
+  },
+  { "id": "mysql", "label": "MySQL", "aliases": ["mysql", "mariadb"], "category": "data" },
+  { "id": "mongodb", "label": "MongoDB", "aliases": ["mongodb", "mongo"], "category": "data" },
+  { "id": "redis", "label": "Redis", "aliases": ["redis"], "category": "data" },
+  {
+    "id": "elasticsearch",
+    "label": "Elasticsearch / ELK",
+    "aliases": ["elasticsearch", "elk", "elk stack", "elastic stack", "kibana", "logstash"],
+    "category": "data"
+  },
+  {
+    "id": "oracle-db",
+    "label": "Oracle Database",
+    "aliases": ["oracle database", "oracle db", "pl/sql", "plsql"],
+    "category": "data"
+  },
+  { "id": "dynamodb", "label": "DynamoDB", "aliases": ["dynamodb"], "category": "data" },
+  { "id": "snowflake", "label": "Snowflake", "aliases": ["snowflake"], "category": "data" },
+  { "id": "databricks", "label": "Databricks", "aliases": ["databricks"], "category": "data" },
+  {
+    "id": "spark",
+    "label": "Apache Spark",
+    "aliases": ["apache spark", "pyspark"],
+    "category": "data"
+  },
+  { "id": "kafka", "label": "Kafka", "aliases": ["kafka", "apache kafka"], "category": "data" },
+  { "id": "rabbitmq", "label": "RabbitMQ", "aliases": ["rabbitmq"], "category": "data" },
+  { "id": "power-bi", "label": "Power BI", "aliases": ["power bi", "powerbi"], "category": "data" },
+  { "id": "tableau", "label": "Tableau", "aliases": ["tableau"], "category": "data" },
+  { "id": "etl", "label": "ETL", "aliases": ["etl", "elt"], "category": "data" },
+
+  {
+    "id": "kubernetes",
+    "label": "Kubernetes",
+    "aliases": ["kubernetes", "k8s", "eks", "aks", "gke"],
+    "category": "cloud"
+  },
+  {
+    "id": "docker",
+    "label": "Docker / containers",
+    "aliases": ["docker", "containers", "containerization", "containerisation", "podman"],
+    "category": "cloud"
+  },
+  {
+    "id": "terraform",
+    "label": "Terraform / infrastructure as code",
+    "aliases": ["terraform", "infrastructure as code", "iac", "pulumi"],
+    "category": "cloud"
+  },
+  { "id": "ansible", "label": "Ansible", "aliases": ["ansible"], "category": "cloud" },
+  {
+    "id": "puppet-chef",
+    "label": "Puppet / Chef",
+    "aliases": ["puppet", "chef"],
+    "category": "cloud"
+  },
+  {
+    "id": "helm",
+    "label": "Helm",
+    "aliases": ["helm charts"],
+    "exactCase": ["Helm"],
+    "category": "cloud"
+  },
+  { "id": "openshift", "label": "OpenShift", "aliases": ["openshift"], "category": "cloud" },
+  {
+    "id": "gcp",
+    "label": "Google Cloud",
+    "aliases": ["gcp", "google cloud", "google cloud platform"],
+    "category": "cloud"
+  },
+  {
+    "id": "oracle-cloud",
+    "label": "Oracle Cloud",
+    "aliases": ["oracle cloud", "oci"],
+    "category": "cloud"
+  },
+  {
+    "id": "cloudformation",
+    "label": "CloudFormation",
+    "aliases": ["cloudformation"],
+    "category": "cloud"
+  },
+  {
+    "id": "github-actions",
+    "label": "GitHub Actions",
+    "aliases": ["github actions"],
+    "category": "cloud"
+  },
+  { "id": "gitlab", "label": "GitLab CI", "aliases": ["gitlab", "gitlab ci"], "category": "cloud" },
+  {
+    "id": "argocd",
+    "label": "Argo CD / GitOps",
+    "aliases": ["argocd", "argo cd", "gitops"],
+    "category": "cloud"
+  },
+  { "id": "prometheus", "label": "Prometheus", "aliases": ["prometheus"], "category": "cloud" },
+  { "id": "grafana", "label": "Grafana", "aliases": ["grafana"], "category": "cloud" },
+  { "id": "datadog", "label": "Datadog", "aliases": ["datadog"], "category": "cloud" },
+  { "id": "nginx", "label": "Nginx", "aliases": ["nginx"], "category": "cloud" },
+  {
+    "id": "vmware",
+    "label": "VMware",
+    "aliases": ["vmware", "vsphere", "esxi"],
+    "category": "cloud"
+  },
+  { "id": "hyper-v", "label": "Hyper-V", "aliases": ["hyper-v"], "category": "cloud" },
+  { "id": "citrix", "label": "Citrix", "aliases": ["citrix"], "category": "cloud" },
+  {
+    "id": "serverless",
+    "label": "Serverless",
+    "aliases": ["serverless", "aws lambda", "azure functions"],
+    "category": "cloud"
+  },
+  { "id": "devsecops", "label": "DevSecOps", "aliases": ["devsecops"], "category": "cloud" },
+  {
+    "id": "sre",
+    "label": "Site reliability engineering",
+    "aliases": ["sre", "site reliability engineering"],
+    "category": "cloud"
+  },
+  {
+    "id": "intune",
+    "label": "Intune / MDM",
+    "aliases": ["intune", "mdm", "mobile device management"],
+    "category": "cloud"
+  },
+
+  { "id": "n8n", "label": "n8n", "aliases": ["n8n"], "category": "automation" },
+  { "id": "zapier", "label": "Zapier", "aliases": ["zapier"], "category": "automation" },
+  {
+    "id": "make-com",
+    "label": "Make (Integromat)",
+    "aliases": ["make.com", "integromat"],
+    "category": "automation"
+  },
+  {
+    "id": "power-automate",
+    "label": "Power Automate",
+    "aliases": ["power automate", "microsoft flow"],
+    "category": "automation"
+  },
+  {
+    "id": "power-apps",
+    "label": "Power Apps",
+    "aliases": ["power apps", "powerapps", "power platform"],
+    "category": "automation"
+  },
+  { "id": "uipath", "label": "UiPath", "aliases": ["uipath"], "category": "automation" },
+  {
+    "id": "automation-anywhere",
+    "label": "Automation Anywhere",
+    "aliases": ["automation anywhere"],
+    "category": "automation"
+  },
+  {
+    "id": "blue-prism",
+    "label": "Blue Prism",
+    "aliases": ["blue prism"],
+    "category": "automation"
+  },
+  {
+    "id": "rpa",
+    "label": "RPA",
+    "aliases": ["rpa", "robotic process automation"],
+    "category": "automation"
+  },
+  {
+    "id": "airflow",
+    "label": "Apache Airflow",
+    "aliases": ["airflow", "apache airflow"],
+    "category": "automation"
+  },
+  {
+    "id": "soar",
+    "label": "SOAR",
+    "aliases": ["soar", "security orchestration"],
+    "category": "automation"
+  },
+  {
+    "id": "cortex-xsoar",
+    "label": "Cortex XSOAR",
+    "aliases": ["xsoar", "cortex xsoar", "demisto"],
+    "category": "automation"
+  },
+  {
+    "id": "splunk-soar",
+    "label": "Splunk SOAR",
+    "aliases": ["splunk soar", "phantom"],
+    "category": "automation"
+  },
+  { "id": "tines", "label": "Tines", "aliases": ["tines"], "category": "automation" },
+  {
+    "id": "logic-apps",
+    "label": "Azure Logic Apps",
+    "aliases": ["logic apps", "azure logic apps"],
+    "category": "automation"
+  },
+
+  {
+    "id": "tensorflow",
+    "label": "TensorFlow",
+    "aliases": ["tensorflow", "keras"],
+    "category": "ai"
+  },
+  { "id": "pytorch", "label": "PyTorch", "aliases": ["pytorch"], "category": "ai" },
+  {
+    "id": "scikit-learn",
+    "label": "scikit-learn",
+    "aliases": ["scikit-learn", "sklearn"],
+    "category": "ai"
+  },
+  {
+    "id": "langchain",
+    "label": "LangChain",
+    "aliases": ["langchain", "langgraph"],
+    "category": "ai"
+  },
+  { "id": "llamaindex", "label": "LlamaIndex", "aliases": ["llamaindex"], "category": "ai" },
+  {
+    "id": "openai-api",
+    "label": "OpenAI API",
+    "aliases": ["openai", "openai api", "chatgpt api", "gpt-4", "gpt-4o"],
+    "category": "ai"
+  },
+  { "id": "azure-openai", "label": "Azure OpenAI", "aliases": ["azure openai"], "category": "ai" },
+  {
+    "id": "bedrock",
+    "label": "Amazon Bedrock",
+    "aliases": ["bedrock", "amazon bedrock"],
+    "category": "ai"
+  },
+  {
+    "id": "hugging-face",
+    "label": "Hugging Face",
+    "aliases": ["hugging face", "huggingface"],
+    "category": "ai"
+  },
+  {
+    "id": "rag",
+    "label": "RAG",
+    "aliases": ["rag", "retrieval-augmented generation", "retrieval augmented generation"],
+    "category": "ai"
+  },
+  {
+    "id": "vector-databases",
+    "label": "Vector databases",
+    "aliases": [
+      "vector database",
+      "vector databases",
+      "pinecone",
+      "weaviate",
+      "chromadb",
+      "qdrant",
+      "pgvector"
+    ],
+    "category": "ai"
+  },
+  {
+    "id": "fine-tuning",
+    "label": "Model fine-tuning",
+    "aliases": ["fine-tuning", "fine tuning", "lora"],
+    "category": "ai"
+  },
+  { "id": "mlops", "label": "MLOps", "aliases": ["mlops"], "category": "ai" },
+  {
+    "id": "copilot-studio",
+    "label": "Copilot Studio",
+    "aliases": ["copilot studio"],
+    "category": "ai"
+  },
+
+  {
+    "id": "crowdstrike",
+    "label": "CrowdStrike",
+    "aliases": ["crowdstrike", "falcon"],
+    "category": "security"
+  },
+  {
+    "id": "sentinelone",
+    "label": "SentinelOne",
+    "aliases": ["sentinelone"],
+    "category": "security"
+  },
+  {
+    "id": "microsoft-defender",
+    "label": "Microsoft Defender",
+    "aliases": ["microsoft defender", "defender for endpoint", "microsoft 365 defender", "mde"],
+    "category": "security"
+  },
+  {
+    "id": "carbon-black",
+    "label": "Carbon Black",
+    "aliases": ["carbon black"],
+    "category": "security"
+  },
+  {
+    "id": "edr",
+    "label": "EDR / XDR",
+    "aliases": ["edr", "xdr", "endpoint detection and response"],
+    "category": "security"
+  },
+  { "id": "splunk", "label": "Splunk", "aliases": ["splunk", "spl"], "category": "security" },
+  {
+    "id": "microsoft-sentinel",
+    "label": "Microsoft Sentinel",
+    "aliases": ["microsoft sentinel", "azure sentinel"],
+    "category": "security"
+  },
+  { "id": "qradar", "label": "IBM QRadar", "aliases": ["qradar"], "category": "security" },
+  { "id": "arcsight", "label": "ArcSight", "aliases": ["arcsight"], "category": "security" },
+  { "id": "logrhythm", "label": "LogRhythm", "aliases": ["logrhythm"], "category": "security" },
+  { "id": "sumo-logic", "label": "Sumo Logic", "aliases": ["sumo logic"], "category": "security" },
+  { "id": "wazuh", "label": "Wazuh", "aliases": ["wazuh"], "category": "security" },
+  {
+    "id": "security-onion",
+    "label": "Security Onion",
+    "aliases": ["security onion"],
+    "category": "security"
+  },
+  { "id": "kql", "label": "KQL", "aliases": ["kql", "kusto"], "category": "security" },
+  {
+    "id": "wireshark",
+    "label": "Wireshark / packet analysis",
+    "aliases": ["wireshark", "packet analysis", "pcap", "tcpdump"],
+    "category": "security"
+  },
+  { "id": "nmap", "label": "Nmap", "aliases": ["nmap"], "category": "security" },
+  {
+    "id": "burp-suite",
+    "label": "Burp Suite",
+    "aliases": ["burp suite", "burp"],
+    "category": "security"
+  },
+  { "id": "metasploit", "label": "Metasploit", "aliases": ["metasploit"], "category": "security" },
+  {
+    "id": "nessus",
+    "label": "Nessus / Tenable",
+    "aliases": ["nessus", "tenable"],
+    "category": "security"
+  },
+  { "id": "qualys", "label": "Qualys", "aliases": ["qualys"], "category": "security" },
+  {
+    "id": "rapid7",
+    "label": "Rapid7",
+    "aliases": ["rapid7", "insightvm", "nexpose"],
+    "category": "security"
+  },
+  { "id": "openvas", "label": "OpenVAS", "aliases": ["openvas"], "category": "security" },
+  {
+    "id": "snort-suricata",
+    "label": "Snort / Suricata",
+    "aliases": ["snort", "suricata"],
+    "category": "security"
+  },
+  { "id": "zeek", "label": "Zeek", "aliases": ["zeek"], "category": "security" },
+  {
+    "id": "palo-alto",
+    "label": "Palo Alto Networks",
+    "aliases": ["palo alto", "pan-os", "prisma cloud"],
+    "category": "security"
+  },
+  {
+    "id": "fortinet",
+    "label": "Fortinet",
+    "aliases": ["fortinet", "fortigate"],
+    "category": "security"
+  },
+  {
+    "id": "cisco-security",
+    "label": "Cisco firewalls",
+    "aliases": ["cisco asa", "firepower"],
+    "category": "security"
+  },
+  {
+    "id": "check-point",
+    "label": "Check Point",
+    "aliases": ["check point", "checkpoint"],
+    "category": "security"
+  },
+  { "id": "zscaler", "label": "Zscaler", "aliases": ["zscaler"], "category": "security" },
+  { "id": "okta", "label": "Okta", "aliases": ["okta"], "category": "security" },
+  {
+    "id": "cyberark",
+    "label": "CyberArk / PAM",
+    "aliases": ["cyberark", "privileged access management", "pam"],
+    "category": "security"
+  },
+  { "id": "sailpoint", "label": "SailPoint", "aliases": ["sailpoint"], "category": "security" },
+  { "id": "proofpoint", "label": "Proofpoint", "aliases": ["proofpoint"], "category": "security" },
+  { "id": "mimecast", "label": "Mimecast", "aliases": ["mimecast"], "category": "security" },
+  {
+    "id": "security-awareness",
+    "label": "Security awareness training",
+    "aliases": ["security awareness training", "knowbe4"],
+    "category": "security"
+  },
+  {
+    "id": "dlp",
+    "label": "Data loss prevention",
+    "aliases": ["dlp", "data loss prevention"],
+    "category": "security"
+  },
+  { "id": "casb", "label": "CASB", "aliases": ["casb"], "category": "security" },
+  {
+    "id": "waf",
+    "label": "Web application firewall",
+    "aliases": ["waf", "web application firewall"],
+    "category": "security"
+  },
+  {
+    "id": "pki",
+    "label": "PKI",
+    "aliases": ["pki", "public key infrastructure"],
+    "category": "security"
+  },
+  {
+    "id": "zero-trust",
+    "label": "Zero trust",
+    "aliases": ["zero trust", "ztna"],
+    "category": "security"
+  },
+  {
+    "id": "cspm",
+    "label": "CSPM / CNAPP",
+    "aliases": ["cspm", "cnapp", "wiz"],
+    "category": "security"
+  },
+  {
+    "id": "threat-hunting",
+    "label": "Threat hunting",
+    "aliases": ["threat hunting"],
+    "category": "security"
+  },
+  {
+    "id": "threat-intelligence",
+    "label": "Threat intelligence",
+    "aliases": ["threat intelligence", "threat intel", "cti"],
+    "category": "security"
+  },
+  {
+    "id": "digital-forensics",
+    "label": "Digital forensics",
+    "aliases": ["digital forensics", "dfir", "forensics", "autopsy", "encase", "volatility"],
+    "category": "security"
+  },
+  {
+    "id": "malware-analysis",
+    "label": "Malware analysis",
+    "aliases": ["malware analysis", "reverse engineering", "ida pro", "ghidra", "sandboxing"],
+    "category": "security"
+  },
+  {
+    "id": "penetration-testing",
+    "label": "Penetration testing",
+    "aliases": [
+      "penetration testing",
+      "pen testing",
+      "pentesting",
+      "ethical hacking",
+      "red team",
+      "red teaming"
+    ],
+    "category": "security"
+  },
+  {
+    "id": "appsec",
+    "label": "Application security",
+    "aliases": ["application security", "appsec", "owasp", "owasp top 10", "sast", "dast"],
+    "category": "security"
+  },
+  {
+    "id": "detection-rules",
+    "label": "Detection rules (YARA, Sigma)",
+    "aliases": ["yara", "sigma rules", "detection engineering"],
+    "category": "security"
+  },
+  {
+    "id": "ot-security",
+    "label": "OT / ICS security",
+    "aliases": ["ot security", "ics", "scada"],
+    "category": "security"
+  },
+
+  {
+    "id": "pci-dss",
+    "label": "PCI DSS",
+    "aliases": ["pci dss", "pci-dss", "pci"],
+    "category": "compliance"
+  },
+  { "id": "gdpr", "label": "GDPR", "aliases": ["gdpr"], "category": "compliance" },
+  {
+    "id": "nist-csf",
+    "label": "NIST CSF",
+    "aliases": ["nist csf", "nist cybersecurity framework"],
+    "category": "compliance"
+  },
+  {
+    "id": "cis-controls",
+    "label": "CIS Controls",
+    "aliases": ["cis controls", "cis benchmarks"],
+    "category": "compliance"
+  },
+  { "id": "sox", "label": "SOX", "aliases": ["sox", "sarbanes-oxley"], "category": "compliance" },
+  { "id": "fedramp", "label": "FedRAMP", "aliases": ["fedramp"], "category": "compliance" },
+  { "id": "cmmc", "label": "CMMC", "aliases": ["cmmc"], "category": "compliance" },
+  { "id": "cobit", "label": "COBIT", "aliases": ["cobit"], "category": "compliance" },
+  { "id": "itil", "label": "ITIL", "aliases": ["itil"], "category": "compliance" },
+  { "id": "nis2", "label": "NIS2", "aliases": ["nis2", "nis 2"], "category": "compliance" },
+  { "id": "dora", "label": "DORA", "aliases": ["dora"], "category": "compliance" },
+  {
+    "id": "uae-ia",
+    "label": "UAE Information Assurance Standard",
+    "aliases": ["uae ia", "uae information assurance", "nesa"],
+    "category": "compliance"
+  },
+  {
+    "id": "dubai-isr",
+    "label": "Dubai ISR (DESC)",
+    "aliases": ["desc", "dubai isr", "dubai electronic security center"],
+    "category": "compliance"
+  },
+  { "id": "adhics", "label": "ADHICS", "aliases": ["adhics"], "category": "compliance" },
+  { "id": "sama", "label": "SAMA CSF", "aliases": ["sama", "sama csf"], "category": "compliance" },
+  { "id": "pdpl", "label": "PDPL", "aliases": ["pdpl"], "category": "compliance" },
+  {
+    "id": "iso-22301",
+    "label": "ISO 22301",
+    "aliases": ["iso 22301", "business continuity"],
+    "category": "compliance"
+  },
+  { "id": "iso-27701", "label": "ISO 27701", "aliases": ["iso 27701"], "category": "compliance" },
+
+  { "id": "cissp", "label": "CISSP", "aliases": ["cissp"], "category": "certification" },
+  { "id": "cism", "label": "CISM", "aliases": ["cism"], "category": "certification" },
+  { "id": "cisa", "label": "CISA", "aliases": ["cisa"], "category": "certification" },
+  { "id": "crisc", "label": "CRISC", "aliases": ["crisc"], "category": "certification" },
+  { "id": "ccsp", "label": "CCSP", "aliases": ["ccsp"], "category": "certification" },
+  {
+    "id": "ceh",
+    "label": "CEH",
+    "aliases": ["ceh", "certified ethical hacker"],
+    "category": "certification"
+  },
+  { "id": "oscp", "label": "OSCP", "aliases": ["oscp"], "category": "certification" },
+  {
+    "id": "security-plus",
+    "label": "CompTIA Security+",
+    "aliases": ["security+", "comptia security+", "sec+"],
+    "category": "certification"
+  },
+  {
+    "id": "cysa-plus",
+    "label": "CompTIA CySA+",
+    "aliases": ["cysa+"],
+    "category": "certification"
+  },
+  {
+    "id": "casp-plus",
+    "label": "CompTIA CASP+ / SecurityX",
+    "aliases": ["casp+", "securityx"],
+    "category": "certification"
+  },
+  {
+    "id": "network-plus",
+    "label": "CompTIA Network+",
+    "aliases": ["network+", "comptia network+"],
+    "category": "certification"
+  },
+  { "id": "a-plus", "label": "CompTIA A+", "aliases": ["comptia a+"], "category": "certification" },
+  {
+    "id": "giac",
+    "label": "GIAC (GCIH, GSEC, GCIA)",
+    "aliases": ["giac", "gcih", "gsec", "gcia"],
+    "category": "certification"
+  },
+  {
+    "id": "ccna",
+    "label": "CCNA / CCNP",
+    "aliases": ["ccna", "ccnp"],
+    "category": "certification"
+  },
+  {
+    "id": "aws-certified",
+    "label": "AWS certification",
+    "aliases": ["aws certified", "aws certification", "aws solutions architect"],
+    "category": "certification"
+  },
+  { "id": "az-500", "label": "AZ-500", "aliases": ["az-500"], "category": "certification" },
+  { "id": "sc-200", "label": "SC-200", "aliases": ["sc-200"], "category": "certification" },
+  { "id": "az-104", "label": "AZ-104", "aliases": ["az-104"], "category": "certification" },
+  {
+    "id": "iso-lead-auditor",
+    "label": "ISO 27001 Lead Auditor / Implementer",
+    "aliases": ["lead auditor", "lead implementer"],
+    "category": "certification"
+  },
+  { "id": "cka", "label": "CKA / CKAD", "aliases": ["cka", "ckad"], "category": "certification" }
+]

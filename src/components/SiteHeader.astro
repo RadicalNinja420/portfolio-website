@@ -1,0 +1,58 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+import { site } from "../site";
+import { getProfile } from "../lib/content";
+
+const profile = await getProfile();
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="page-x">
+  {/* Narrow phones: name and theme switch on the first row, links on the second. */}
+  <div class="mx-auto flex max-w-page flex-wrap items-center gap-x-3 py-3 min-[26rem]:flex-nowrap sm:gap-x-6 sm:py-5">
+    <a
+      href="/"
+      class="mr-auto font-display text-lg font-semibold tracking-tight whitespace-nowrap text-ink no-underline"
+      aria-current={path === "/" ? "page" : undefined}
+    >
+      {profile.name}
+    </a>
+
+    <nav
+      aria-label="Main"
+      class="order-last -ml-2 w-full min-[26rem]:order-none min-[26rem]:ml-0 min-[26rem]:w-auto"
+    >
+      <ul class="flex items-center gap-1 sm:gap-4" role="list">
+        {site.nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                "nav-link inline-block px-2 py-2 text-sm no-underline transition-colors duration-(--duration-fast)",
+                isCurrent(item.href) ? "text-ink" : "text-ink-muted hover:text-ink",
+              ]}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="-mr-2">
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
+
+<style>
+  /* Current page: a short accent bar under the label, not a box. */
+  .nav-link[aria-current="page"] {
+    text-decoration-line: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+</style>

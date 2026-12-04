@@ -1,0 +1,149 @@
+---
+/**
+ * One page per published project: something to try or step through at the
+ * top, then the write-up (problem → what I built → how it works → next) and
+ * links. Sections that only hold TODO notes are left out.
+ */
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import FlowDiagram from "../../components/project/FlowDiagram.astro";
+import Walkthrough from "../../components/project/Walkthrough.astro";
+import DemoPlaceholder from "../../components/project/DemoPlaceholder.astro";
+import { getProfile, getProjects } from "../../lib/content";
+import {
+  arrangeSections,
+  demoSlot,
+  neighbours,
+  projectMailto,
+  splitSections,
+} from "../../lib/projects";
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project, ...neighbours(projects, project.id) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, previous, next } = Astro.props;
+const p = project.data;
+const profile = await getProfile();
+
+const slot = demoSlot(p);
+const howLabel = `how ${p.name} ${p.status === "planned" ? "will work" : "works"}`;
+const sections = arrangeSections(splitSections(project.rendered?.html ?? ""), {
+  // The walkthrough already shows the steps; don't repeat them below.
+  diagramInBody: p.diagram.length > 0 && slot !== "walkthrough",
+  diagramHeading: p.status === "planned" ? "How it will work" : "How it works",
+});
+---
+
+<BaseLayout title={p.name} description={p.summary}>
+  <article class="page-x">
+    <div class="mx-auto max-w-page pt-6 sm:pt-10">
+      <a href="/projects" class="text-sm">
+        <span aria-hidden="true">←</span> All projects
+      </a>
+
+      <header class="mt-8 max-w-3xl">
+        <StatusBadge status={p.status} nda={p.nda} />
+        <h1 class="mt-4 text-4xl">{p.name}</h1>
+        <p class="mt-4 text-lg">{p.summary}</p>
+
+        {(p.statusNote || p.period || p.stack.length > 0) && (
+          <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4 text-sm">
+            {p.statusNote && (
+              <div>
+                <dt class="label">Where it's at</dt>
+                <dd class="mt-1">{p.statusNote}</dd>
+              </div>
+            )}
+            {p.period && (
+              <div>
+                <dt class="label">When</dt>
+                <dd class="mt-1">{p.period}</dd>
+              </div>
+            )}
+            {p.stack.length > 0 && (
+              <div>
+                <dt class="label">Built with</dt>
+                <dd class="mt-1">{p.stack.join(" · ")}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+      </header>
+
+      {slot === "walkthrough" && (
+        <div class="mt-10 sm:mt-12">
+          <Walkthrough steps={p.diagram} label={howLabel} />
+        </div>
+      )}
+      {slot === "placeholder" && p.demo.note && (
+        <div class="mt-10 sm:mt-12">
+          <DemoPlaceholder note={p.demo.note} />
+        </div>
+      )}
+
+      <div class="writeup mt-12 max-w-prose sm:mt-16">
+        {sections.map((s) => (
+          <section aria-labelledby={s.id ?? undefined}>
+            {s.heading && <h2 id={s.id ?? undefined} set:html={s.heading} />}
+            {s.html && <Fragment set:html={s.html} />}
+            {s.diagram && <FlowDiagram steps={p.diagram} label={howLabel} />}
+          </section>
+        ))}
+
+        {p.links.length > 0 && (
+          <section aria-labelledby="links">
+            <h2 id="links">Links</h2>
+            <ul>
+              {p.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <p class="ask">
+          Questions about this project? <a href={projectMailto(profile.email, p.name)}>Email me</a>{" "}
+          and I'll talk you through it.
+        </p>
+      </div>
+
+      {(previous || next) && (
+        <nav
+          aria-label="More projects"
+          class="mt-(--spacing-section) grid gap-4 border-t border-rule pt-6 sm:grid-cols-2"
+        >
+          {previous ? (
+            <a href={`/projects/${previous.id}`} class="group no-underline">
+              <span class="label block">
+                <span aria-hidden="true">←</span> Previous
+              </span>
+              <span class="mt-1 block font-display text-lg font-semibold tracking-tight text-ink group-hover:underline">
+                {previous.data.name}
+              </span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a href={`/projects/${next.id}`} class="group no-underline sm:text-right">
+              <span class="label block">
+                Next <span aria-hidden="true">→</span>
+              </span>
+              <span class="mt-1 block font-display text-lg font-semibold tracking-tight text-ink group-hover:underline">
+                {next.data.name}
+              </span>
+            </a>
+          )}
+        </nav>
+      )}
+    </div>
+  </article>
+</BaseLayout>

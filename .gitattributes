@@ -1,0 +1,5 @@
+# Keep LF line endings in the repo and working copy (Prettier writes LF).
+* text=auto eol=lf
+*.png binary
+*.woff binary
+*.woff2 binary

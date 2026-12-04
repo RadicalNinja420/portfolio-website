@@ -1,0 +1,106 @@
+---
+/** Contact: email, LinkedIn, GitHub. A plain mailto link, no form, no phone number. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getProfile } from "../lib/content";
+
+const profile = await getProfile();
+const handle = (url: string) => new URL(url).pathname.replace(/^\/(in\/)?|\/$/g, "");
+const city = profile.location.split(",")[0];
+
+const channels = [
+  {
+    label: "Email",
+    href: `mailto:${profile.email}`,
+    text: profile.email,
+    note: "The best way to reach me.",
+  },
+  {
+    label: "LinkedIn",
+    href: profile.linkedin,
+    text: `linkedin.com/in/${handle(profile.linkedin)}`,
+    note: "Work history and background.",
+  },
+  {
+    label: "GitHub",
+    href: profile.github,
+    text: `github.com/${handle(profile.github)}`,
+    note: "My code, where it can be public.",
+  },
+];
+---
+
+<BaseLayout title="Contact" description={`Contact ${profile.name} by email, LinkedIn or GitHub.`}>
+  <div class="page-x">
+    <div class="mx-auto max-w-page pt-6 sm:pt-12">
+      <header class="max-w-prose">
+        <h1 class="text-4xl">Contact</h1>
+        <p class="mt-5 text-lg">
+          Email me about a role, a project or anything on this site. I'm based in {city}.
+        </p>
+        <p class="mt-4 text-ink-muted">
+          Hiring? Paste the job description into the <a href="/">matcher on the homepage</a> first.
+          Its email button starts your message with the match result.
+        </p>
+      </header>
+
+      <ul class="mt-12 max-w-3xl divide-y divide-rule border-y border-rule" role="list">
+        {channels.map((c) => (
+          <li class="grid gap-x-8 gap-y-1 py-6 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-baseline">
+            <p class="label">{c.label}</p>
+            <div class="min-w-0">
+              <a
+                href={c.href}
+                class="font-display text-lg font-semibold tracking-tight break-words sm:text-2xl"
+                rel={c.href.startsWith("http") ? "me noopener" : undefined}
+              >
+                {c.text}
+              </a>
+              <p class="mt-1 text-sm text-ink-muted">{c.note}</p>
+            </div>
+            {c.label === "Email" && (
+              <div class="pt-2 sm:pt-0">
+                <button
+                  type="button"
+                  class="rounded-md border border-field px-3 py-1.5 text-sm text-ink transition-colors duration-(--duration-fast) hover:bg-surface"
+                  data-copy={profile.email}
+                  hidden
+                >
+                  Copy address
+                </button>
+                <p class="sr-only" aria-live="polite" data-copy-status />
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-6 max-w-prose text-sm text-ink-muted">
+        No contact form and no phone number on purpose: email keeps it simple and keeps your details
+        out of any database.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Copy button for people without a mail app set up. Shown only when JS runs.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    const status = btn.parentElement?.querySelector<HTMLElement>("[data-copy-status]");
+    const label = btn.textContent ?? "Copy address";
+    btn.hidden = false;
+    btn.addEventListener("click", async () => {
+      let ok = true;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+      } catch {
+        ok = false;
+      }
+      btn.textContent = ok ? "Copied" : "Couldn't copy";
+      if (status) status.textContent = ok ? "Email address copied." : "Couldn't copy the address.";
+      window.setTimeout(() => {
+        btn.textContent = label;
+        if (status) status.textContent = "";
+      }, 2500);
+    });
+  }
+</script>

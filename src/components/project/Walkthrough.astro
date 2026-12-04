@@ -1,0 +1,159 @@
+---
+/**
+ * The interactive slot at the top of a project page: step through how the
+ * project works, one stage at a time.
+ *
+ * Without JavaScript it is a plain numbered list with every step's detail.
+ * The script turns the list into buttons and adds a panel with Previous/Next.
+ */
+import type { Project } from "../../lib/schemas";
+
+interface Props {
+  steps: Project["diagram"];
+  /** e.g. "how SOC 2 Compliance Validator works" */
+  label: string;
+}
+
+const { steps, label } = Astro.props;
+const first = steps[0];
+---
+
+<section
+  class="walkthrough rounded-lg bg-surface p-5 sm:p-8"
+  aria-labelledby="walkthrough-heading"
+  data-walkthrough
+>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+    <h2 id="walkthrough-heading" class="label">
+      Walkthrough
+    </h2>
+    <p class="text-sm text-ink-muted" data-js-only hidden>
+      Pick a step, or use Next to go through them in order.
+    </p>
+  </div>
+
+  <div class="mt-5 grid gap-6 md:mt-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10">
+    <ol class="space-y-1" role="list" aria-label={`Steps: ${label}`}>
+      {steps.map((step, i) => (
+        <li>
+          <button
+            type="button"
+            class="group flex w-full items-center gap-3 rounded-md px-2 py-2 text-left transition-colors duration-(--duration-fast) enabled:not-aria-[current=step]:hover:bg-paper aria-[current=step]:bg-accent-wash sm:px-3"
+            data-step={i}
+            aria-current={i === 0 ? "step" : undefined}
+            disabled
+          >
+            <span
+              class="flex size-7 shrink-0 items-center justify-center rounded-full border border-field font-mono text-xs text-ink-muted group-aria-[current=step]:border-accent group-aria-[current=step]:bg-accent group-aria-[current=step]:text-on-accent"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <span class="leading-snug font-medium" data-label>
+              {step.label}
+            </span>
+          </button>
+          {step.detail && (
+            <p class="step-detail mt-0.5 mb-2 pl-12 text-sm text-ink-muted sm:pl-13" data-detail>
+              {step.detail}
+            </p>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <div class="md:border-l md:border-rule md:pl-10" data-stage hidden>
+      <p class="label" data-count>
+        Step 1 of {steps.length}
+      </p>
+      <h3 class="mt-3 text-2xl" data-title>
+        {first?.label}
+      </h3>
+      <p class="mt-2 text-lg text-ink-muted" data-text hidden={!first?.detail}>
+        {first?.detail}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-2">
+        <button
+          type="button"
+          class="rounded-md border border-field px-4 py-2 text-sm font-medium text-ink transition-colors duration-(--duration-fast) hover:bg-paper aria-disabled:cursor-not-allowed aria-disabled:opacity-45 aria-disabled:hover:bg-transparent"
+          data-prev
+        >
+          <span aria-hidden="true">←</span> Previous
+        </button>
+        <button
+          type="button"
+          class="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper transition-opacity duration-(--duration-fast) hover:opacity-90 aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
+          data-next
+        >
+          Next <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="sr-only" aria-live="polite" data-announce></p>
+</section>
+
+<style>
+  /* Once the panel shows the detail, don't repeat it under each step. */
+  [data-walkthrough][data-live] .step-detail {
+    display: none;
+  }
+</style>
+
+<script>
+  function setUp(root: HTMLElement) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-step]")];
+    const stage = root.querySelector<HTMLElement>("[data-stage]");
+    const count = root.querySelector<HTMLElement>("[data-count]");
+    const title = root.querySelector<HTMLElement>("[data-title]");
+    const text = root.querySelector<HTMLElement>("[data-text]");
+    const prev = root.querySelector<HTMLButtonElement>("[data-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-next]");
+    const announce = root.querySelector<HTMLElement>("[data-announce]");
+    if (!buttons.length || !stage || !count || !title || !text || !prev || !next) return;
+
+    const steps = buttons.map((b) => ({
+      label: b.querySelector("[data-label]")?.textContent?.trim() ?? "",
+      detail: b.parentElement?.querySelector("[data-detail]")?.textContent?.trim() ?? "",
+    }));
+    let current = 0;
+
+    const show = (i: number, speak: boolean) => {
+      const step = steps[i];
+      if (!step) return;
+      current = i;
+      buttons.forEach((b, j) => {
+        if (j === i) b.setAttribute("aria-current", "step");
+        else b.removeAttribute("aria-current");
+      });
+      count.textContent = `Step ${i + 1} of ${steps.length}`;
+      title.textContent = step.label;
+      text.textContent = step.detail;
+      text.hidden = !step.detail;
+      prev.setAttribute("aria-disabled", String(i === 0));
+      next.setAttribute("aria-disabled", String(i === steps.length - 1));
+      if (speak && announce) {
+        announce.textContent = `Step ${i + 1} of ${steps.length}: ${step.label}. ${step.detail}`;
+      }
+    };
+
+    buttons.forEach((b, i) => {
+      b.disabled = false;
+      b.addEventListener("click", () => show(i, true));
+    });
+    prev.addEventListener("click", () => {
+      if (current > 0) show(current - 1, true);
+    });
+    next.addEventListener("click", () => {
+      if (current < steps.length - 1) show(current + 1, true);
+    });
+
+    for (const el of root.querySelectorAll<HTMLElement>("[data-js-only]")) el.hidden = false;
+    stage.hidden = false;
+    root.dataset.live = "";
+    show(0, false);
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-walkthrough]")) setUp(root);
+</script>

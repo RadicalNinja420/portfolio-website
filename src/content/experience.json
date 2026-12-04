@@ -1,0 +1,51 @@
+[
+  {
+    "id": "ksoft-dotnet",
+    "title": ".NET Developer",
+    "org": "KSOFT FZ LLC",
+    "location": "Dubai, UAE",
+    "start": "2017",
+    "end": "2020",
+    "summary": "Sole developer.",
+    "highlights": [],
+    "todo": [
+      "What did you build at KSOFT? 2–4 highlights: the product, who used it, the stack (SQL Server?), what changed because of it.",
+      "Confirm the language was C# (not VB.NET) and that you built ASP.NET MVC / Web API apps there."
+    ]
+  },
+  {
+    "id": "ontario-tech-ra-ta",
+    "title": "Research & Teaching Assistant",
+    "org": "Ontario Tech University",
+    "location": "Ontario, Canada",
+    "start": "2022-01",
+    "end": "2024-12",
+    "highlights": [],
+    "todo": [
+      "Which courses did you TA, and what did you do (labs, marking, office hours)?",
+      "What was the research on?"
+    ]
+  },
+  {
+    "id": "cnib-robotics",
+    "title": "Robotics project role",
+    "org": "CNIB",
+    "start": "2022",
+    "end": "2024",
+    "summary": "AR/XR visual interface and haptic feedback for an assistive robotic dog, built with Ontario Tech University.",
+    "highlights": [],
+    "nda": true,
+    "todo": ["What was your exact role title on the CNIB project?"]
+  },
+  {
+    "id": "junior-it-coordinator",
+    "title": "Junior IT Coordinator",
+    "org": "TODO: employer",
+    "highlights": [],
+    "draft": true,
+    "todo": [
+      "Employer, location, start and end dates.",
+      "Main duties (e.g. user support, accounts, hardware, networks). Remove \"draft\" once filled in."
+    ]
+  }
+]

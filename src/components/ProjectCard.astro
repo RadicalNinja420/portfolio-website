@@ -1,0 +1,49 @@
+---
+import StatusBadge from "./StatusBadge.astro";
+import type { Project } from "../lib/schemas";
+
+interface Props {
+  id: string;
+  project: Project;
+  headingLevel?: 2 | 3;
+}
+
+const { id, project, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
+---
+
+<article class="group relative flex flex-col rounded-lg bg-surface p-6 sm:p-7">
+  <StatusBadge status={project.status} nda={project.nda} />
+  <Heading class="mt-4 text-xl leading-snug">
+    <a
+      href={`/projects/${id}`}
+      class="text-ink no-underline after:absolute after:inset-0 after:rounded-lg after:content-['']"
+    >
+      {project.name}
+    </a>
+  </Heading>
+  <p class="mt-2 text-sm text-ink-muted">{project.summary}</p>
+  {project.stack.length > 0 && (
+    <p class="mt-auto pt-5 text-xs text-ink-muted">
+      <span class="sr-only">Built with: </span>
+      {project.stack.join(" · ")}
+    </p>
+  )}
+  <span
+    class="absolute top-6 right-6 text-accent-ink opacity-0 transition-opacity duration-(--duration-fast) group-hover:opacity-100 sm:top-7 sm:right-7"
+    aria-hidden="true"
+  >
+    →
+  </span>
+</article>
+
+<style>
+  /* Whole card is clickable via the heading link; show focus on the card. */
+  article:has(a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  article a:focus-visible {
+    outline: none;
+  }
+</style>

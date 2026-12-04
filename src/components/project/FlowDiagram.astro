@@ -1,0 +1,45 @@
+---
+/**
+ * The "how it works" diagram: numbered steps joined by a line, top to bottom.
+ * Vertical on every screen size so long labels never get squeezed.
+ */
+import type { Project } from "../../lib/schemas";
+
+interface Props {
+  steps: Project["diagram"];
+  /** Accessible name for the list, e.g. "How SOC 2 Compliance Validator works". */
+  label: string;
+}
+
+const { steps, label } = Astro.props;
+---
+
+<ol class="flow mt-6" role="list" aria-label={label}>
+  {steps.map((step, i) => (
+    <li class="flow-step relative grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 pb-6 last:pb-0">
+      <span
+        class="relative z-10 flex size-8 items-center justify-center rounded-full border border-field bg-paper font-mono text-sm text-ink-muted"
+        aria-hidden="true"
+      >
+        {i + 1}
+      </span>
+      <div class="pt-1">
+        <p class="leading-snug font-medium">{step.label}</p>
+        {step.detail && <p class="mt-1 text-sm text-ink-muted">{step.detail}</p>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  /* The joining line, from one number to the next. */
+  .flow-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 2rem;
+    bottom: 0;
+    left: calc(1rem - 0.5px);
+    width: 1px;
+    background: var(--rule);
+  }
+</style>

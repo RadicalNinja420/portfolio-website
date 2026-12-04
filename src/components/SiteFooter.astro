@@ -1,0 +1,15 @@
+---
+import { getProfile } from "../lib/content";
+
+const profile = await getProfile();
+const year = new Date().getFullYear();
+---
+
+<footer class="page-x mt-(--spacing-section)">
+  <div class="mx-auto flex max-w-page flex-col gap-3 border-t border-rule py-8 text-sm text-ink-muted sm:flex-row sm:items-baseline sm:justify-between">
+    <p>
+      © {year} {profile.name} · {profile.location}
+    </p>
+    <p>No analytics. No trackers. Nothing you paste here leaves your browser.</p>
+  </div>
+</footer>

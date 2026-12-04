@@ -1,0 +1,31 @@
+[
+  {
+    "id": "york-pgd-cybersecurity",
+    "qualification": "Postgraduate Diploma in Cybersecurity",
+    "institution": "York University",
+    "end": "2025-09",
+    "status": "completed",
+    "todo": [
+      "Start date?",
+      "Main topics covered (e.g. SIEM, incident response, network or cloud security)? This decides which skills can cite the diploma as evidence."
+    ]
+  },
+  {
+    "id": "ontario-tech-msc-cs",
+    "qualification": "MSc Computer Science",
+    "institution": "Ontario Tech University",
+    "start": "2022",
+    "end": "2024",
+    "status": "completed",
+    "todo": ["Thesis or project topic?"]
+  },
+  {
+    "id": "middlesex-bsc-it",
+    "qualification": "BSc (Hons) Information Technology",
+    "institution": "Middlesex University Dubai",
+    "start": "2017",
+    "end": "2020",
+    "status": "completed",
+    "todo": []
+  }
+]

@@ -1,0 +1,708 @@
+[
+  {
+    "id": "csharp",
+    "label": "C#",
+    "aliases": ["c#", "csharp", "c sharp"],
+    "category": "development",
+    "depth": "work",
+    "evidence": [
+      {
+        "roleId": "ksoft-dotnet",
+        "note": "Sole .NET developer at KSOFT FZ LLC in Dubai, 2017–2020."
+      }
+    ],
+    "todo": ["Confirm C# was the main language at KSOFT."]
+  },
+  {
+    "id": "dotnet",
+    "label": ".NET / ASP.NET MVC / Web API",
+    "aliases": [
+      ".net",
+      "dotnet",
+      ".net core",
+      ".net framework",
+      "asp.net",
+      "asp.net mvc",
+      "asp.net core",
+      "asp.net web api"
+    ],
+    "category": "development",
+    "depth": "work",
+    "evidence": [
+      {
+        "roleId": "ksoft-dotnet",
+        "note": "Sole .NET developer at KSOFT FZ LLC in Dubai, 2017–2020."
+      }
+    ]
+  },
+  {
+    "id": "rest-apis",
+    "label": "REST APIs",
+    "exactCase": ["REST"],
+    "aliases": [
+      "rest api",
+      "rest apis",
+      "restful",
+      "restful api",
+      "restful apis",
+      "web api",
+      "web apis",
+      "api development",
+      "api integration",
+      "api integrations"
+    ],
+    "category": "development",
+    "depth": "work",
+    "evidence": [
+      {
+        "roleId": "ksoft-dotnet",
+        "note": "ASP.NET MVC and Web API work as KSOFT's .NET developer."
+      },
+      {
+        "projectId": "friday",
+        "note": "Friday's Express server sits between the React front end and the local models."
+      }
+    ],
+    "todo": ["Add a KSOFT highlight that names an API you built, if there is one."]
+  },
+  {
+    "id": "python",
+    "label": "Python",
+    "aliases": ["python", "python 3", "python3"],
+    "category": "development",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "soc2-compliance-validator",
+        "note": "The SOC 2 Compliance Validator prototype is written in Python."
+      }
+    ]
+  },
+  {
+    "id": "javascript-typescript",
+    "label": "JavaScript / TypeScript",
+    "aliases": ["javascript", "typescript", "ecmascript", "es6"],
+    "category": "development",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "friday",
+        "note": "Friday's React front end and Express server."
+      },
+      {
+        "projectId": "soc2-compliance-validator",
+        "note": "JavaScript front end for the prototype; TypeScript rebuild in progress."
+      }
+    ]
+  },
+  {
+    "id": "react",
+    "label": "React",
+    "aliases": ["react.js", "reactjs", "react js", "vite"],
+    "exactCase": ["React"],
+    "category": "development",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "friday",
+        "note": "Friday's interface is built with React and Vite."
+      }
+    ]
+  },
+  {
+    "id": "node-express",
+    "label": "Node.js / Express",
+    "aliases": ["node.js", "nodejs", "node js", "express.js", "expressjs"],
+    "exactCase": ["Node", "Express"],
+    "category": "development",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "friday",
+        "note": "Friday's local server runs on Express."
+      }
+    ]
+  },
+  {
+    "id": "sql",
+    "label": "SQL / SQLite",
+    "aliases": ["sql", "sqlite", "relational database", "relational databases"],
+    "category": "development",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "soc2-compliance-validator",
+        "note": "The SOC 2 validator prototype stores its data in SQLite."
+      }
+    ],
+    "todo": [
+      "Did you use SQL Server or another database at KSOFT? If yes, add KSOFT evidence and change depth to \"work\"."
+    ]
+  },
+  {
+    "id": "html-css",
+    "label": "HTML / CSS",
+    "aliases": ["html", "css", "html5", "css3"],
+    "category": "development",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "soc2-compliance-validator",
+        "note": "The SOC 2 validator prototype has a plain HTML and CSS front end."
+      }
+    ]
+  },
+  {
+    "id": "ollama",
+    "label": "Ollama / local LLMs",
+    "aliases": [
+      "ollama",
+      "local llm",
+      "local llms",
+      "self-hosted llm",
+      "self-hosted llms",
+      "on-prem llm",
+      "open-source llm",
+      "open-source llms",
+      "open-weight models"
+    ],
+    "category": "ai",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "friday",
+        "note": "Friday runs models through Ollama, on localhost only."
+      },
+      {
+        "projectId": "ai-alert-triage-agent",
+        "note": "Alert triage agent on a local Ollama model (in progress)."
+      }
+    ]
+  },
+  {
+    "id": "llm-apps",
+    "label": "LLM applications",
+    "aliases": [
+      "llm",
+      "llms",
+      "large language model",
+      "large language models",
+      "generative ai",
+      "genai",
+      "gen ai",
+      "ai agent",
+      "ai agents",
+      "agentic ai",
+      "ai assistant",
+      "ai assistants",
+      "chatbot",
+      "chatbots"
+    ],
+    "category": "ai",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "friday",
+        "note": "Friday: streaming chat, model selection, conversation branching and safe merge."
+      },
+      {
+        "projectId": "ai-alert-triage-agent",
+        "note": "An LLM agent that triages SOC alerts (in progress)."
+      }
+    ]
+  },
+  {
+    "id": "soc-2",
+    "label": "SOC 2",
+    "aliases": ["soc 2", "soc2", "soc 2 type ii", "soc 2 type 2"],
+    "category": "security",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "soc2-compliance-validator",
+        "note": "Assesses controls against SOC 2 concepts and lists the gaps (prototype)."
+      }
+    ]
+  },
+  {
+    "id": "nist-800-53",
+    "label": "NIST 800-53",
+    "aliases": ["nist 800-53", "nist sp 800-53", "800-53"],
+    "category": "security",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "soc2-compliance-validator",
+        "note": "Maps controls to NIST 800-53 concepts (prototype)."
+      }
+    ]
+  },
+  {
+    "id": "iso-27001",
+    "label": "ISO 27001",
+    "aliases": ["iso 27001", "iso/iec 27001", "iso27001"],
+    "category": "security",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "soc2-compliance-validator",
+        "note": "Maps controls to ISO 27001 concepts (prototype)."
+      }
+    ]
+  },
+  {
+    "id": "hipaa",
+    "label": "HIPAA",
+    "aliases": ["hipaa"],
+    "category": "security",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "soc2-compliance-validator",
+        "note": "Maps controls to HIPAA concepts (prototype)."
+      }
+    ]
+  },
+  {
+    "id": "compliance-assessment",
+    "label": "Compliance gap assessment",
+    "aliases": [
+      "compliance",
+      "grc",
+      "gap analysis",
+      "gap assessment",
+      "control assessment",
+      "controls assessment",
+      "compliance assessment",
+      "compliance reporting",
+      "security controls"
+    ],
+    "category": "security",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "soc2-compliance-validator",
+        "note": "Finds control gaps across four frameworks, scores them and exports CSV or PDF reports (prototype)."
+      }
+    ]
+  },
+  {
+    "id": "phishing-analysis",
+    "label": "Phishing analysis",
+    "aliases": [
+      "phishing",
+      "phishing analysis",
+      "phishing triage",
+      "email analysis",
+      "suspicious email",
+      "suspicious emails",
+      "email threats"
+    ],
+    "category": "security",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "phishing-email-analyzer",
+        "note": "Browser-based analyzer: spoofing, lookalike domains, links and attachments, 0–100 risk score (in progress)."
+      }
+    ]
+  },
+  {
+    "id": "email-authentication",
+    "label": "Email authentication (SPF, DKIM, DMARC)",
+    "aliases": ["spf", "dkim", "dmarc", "email authentication", "email security"],
+    "category": "security",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "phishing-email-analyzer",
+        "note": "The analyzer checks SPF, DKIM and DMARC results (in progress)."
+      }
+    ]
+  },
+  {
+    "id": "mitre-attack",
+    "label": "MITRE ATT&CK",
+    "aliases": ["mitre att&ck", "mitre attack", "att&ck", "mitre"],
+    "category": "security",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "phishing-email-analyzer",
+        "note": "Maps findings to ATT&CK technique T1566, Phishing (in progress)."
+      }
+    ]
+  },
+  {
+    "id": "alert-triage",
+    "label": "SOC alert triage",
+    "aliases": [
+      "alert triage",
+      "triage",
+      "alert investigation",
+      "security alerts",
+      "soc alerts",
+      "alert handling"
+    ],
+    "category": "security",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "ai-alert-triage-agent",
+        "note": "Building an agent that triages SOC alerts (in progress)."
+      },
+      {
+        "certId": "soc-masterclass",
+        "note": "SOC Level 1 & 2 masterclass (course)."
+      }
+    ]
+  },
+  {
+    "id": "incident-response",
+    "label": "Incident response",
+    "aliases": ["incident response", "incident handling", "incident management"],
+    "category": "security",
+    "depth": "study",
+    "evidence": [
+      {
+        "certId": "soc-masterclass",
+        "note": "SOC Level 1 & 2 masterclass (course)."
+      }
+    ],
+    "todo": [
+      "Confirm the SOC masterclass covered incident response. Did the York diploma cover it too? If so, add it as evidence."
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "label": "Cybersecurity",
+    "aliases": [
+      "cybersecurity",
+      "cyber security",
+      "information security",
+      "infosec",
+      "security fundamentals"
+    ],
+    "category": "security",
+    "depth": "project",
+    "evidence": [
+      {
+        "educationId": "york-pgd-cybersecurity",
+        "note": "Postgraduate Diploma in Cybersecurity, York University, 2025."
+      },
+      {
+        "projectId": "soc2-compliance-validator",
+        "note": "Compliance validator for four security frameworks (prototype)."
+      },
+      {
+        "projectId": "phishing-email-analyzer",
+        "note": "Phishing email analyzer (in progress)."
+      }
+    ]
+  },
+  {
+    "id": "security-automation",
+    "label": "Security automation",
+    "aliases": [
+      "automation",
+      "security automation",
+      "workflow automation",
+      "process automation",
+      "automate",
+      "automating"
+    ],
+    "category": "automation",
+    "depth": "project",
+    "evidence": [
+      {
+        "projectId": "ai-alert-triage-agent",
+        "note": "Automating SOC alert triage with a local LLM agent (in progress)."
+      }
+    ],
+    "todo": ["Add the York capstone pipeline as evidence once its write-up is filled in."]
+  },
+  {
+    "id": "ar-xr",
+    "label": "AR/XR interfaces",
+    "aliases": [
+      "augmented reality",
+      "mixed reality",
+      "extended reality",
+      "xr",
+      "ar/vr",
+      "ar/xr",
+      "vr/ar"
+    ],
+    "category": "development",
+    "depth": "work",
+    "evidence": [
+      {
+        "roleId": "cnib-robotics",
+        "note": "AR/XR visual interface for CNIB's assistive robotic dog, 2022–2024 (under NDA)."
+      },
+      {
+        "projectId": "assistive-robotic-dog",
+        "note": "Assistive robotic dog, CNIB × Ontario Tech."
+      }
+    ]
+  },
+  {
+    "id": "haptics",
+    "label": "Haptic feedback",
+    "aliases": ["haptic", "haptics", "haptic feedback"],
+    "category": "development",
+    "depth": "work",
+    "evidence": [
+      {
+        "roleId": "cnib-robotics",
+        "note": "Haptic feedback for CNIB's assistive robotic dog, 2022–2024 (under NDA)."
+      }
+    ]
+  },
+  {
+    "id": "robotics",
+    "label": "Robotics",
+    "aliases": ["robotics", "assistive technology"],
+    "category": "development",
+    "depth": "work",
+    "evidence": [
+      {
+        "roleId": "cnib-robotics",
+        "note": "Guide-robot project with CNIB and Ontario Tech University, 2022–2024."
+      }
+    ]
+  },
+  {
+    "id": "teaching",
+    "label": "Teaching and explaining technical work",
+    "aliases": [
+      "teaching",
+      "mentoring",
+      "knowledge sharing",
+      "presentation skills",
+      "communication skills"
+    ],
+    "category": "soft",
+    "depth": "work",
+    "evidence": [
+      {
+        "roleId": "ontario-tech-ra-ta",
+        "note": "Teaching assistant at Ontario Tech University, January 2022 to December 2024."
+      }
+    ]
+  },
+  {
+    "id": "research",
+    "label": "Research",
+    "aliases": ["research", "research skills", "academic research"],
+    "category": "soft",
+    "depth": "work",
+    "evidence": [
+      {
+        "roleId": "ontario-tech-ra-ta",
+        "note": "Research assistant at Ontario Tech University, 2022–2024."
+      },
+      {
+        "educationId": "ontario-tech-msc-cs",
+        "note": "MSc Computer Science, Ontario Tech University."
+      }
+    ]
+  },
+  {
+    "id": "project-management",
+    "label": "Project management",
+    "aliases": ["project management", "project planning", "project coordination"],
+    "category": "soft",
+    "depth": "study",
+    "evidence": [
+      {
+        "certId": "project-management-cert",
+        "note": "Project Management Certification, December 2024."
+      }
+    ]
+  },
+
+  {
+    "id": "java",
+    "label": "Java",
+    "aliases": ["java"],
+    "category": "development",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you use Java? A job, a project or a course?" }],
+    "todo": ["Confirm Java, its depth and evidence, then remove \"draft\"."]
+  },
+  {
+    "id": "cpp",
+    "label": "C++",
+    "aliases": ["c++", "cpp"],
+    "category": "development",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you use C++? (The robotic dog project?)" }],
+    "todo": ["Confirm C++, its depth and evidence, then remove \"draft\"."]
+  },
+  {
+    "id": "git",
+    "label": "Git / GitHub",
+    "aliases": ["git", "github", "version control", "source control"],
+    "category": "development",
+    "depth": "project",
+    "draft": true,
+    "evidence": [
+      { "note": "TODO: which projects are on GitHub? Link the repos and use projectId." }
+    ],
+    "todo": ["Confirm Git/GitHub with a project link, then remove \"draft\"."]
+  },
+  {
+    "id": "jenkins",
+    "label": "Jenkins / CI/CD",
+    "aliases": ["jenkins", "ci/cd", "ci cd", "continuous integration", "continuous delivery"],
+    "category": "development",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you use Jenkins? (KSOFT? a course?)" }],
+    "todo": ["Confirm Jenkins, its depth and evidence, then remove \"draft\"."]
+  },
+  {
+    "id": "powershell",
+    "label": "PowerShell",
+    "aliases": ["powershell"],
+    "category": "automation",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you use PowerShell?" }],
+    "todo": ["Confirm PowerShell, its depth and evidence, then remove \"draft\"."]
+  },
+  {
+    "id": "linux",
+    "label": "Linux",
+    "aliases": ["linux", "ubuntu", "bash", "shell scripting", "kali linux"],
+    "category": "development",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you use Linux? (York labs? your own projects?)" }],
+    "todo": ["Confirm Linux, its depth and evidence, then remove \"draft\"."]
+  },
+  {
+    "id": "windows",
+    "label": "Windows / Windows Server",
+    "aliases": ["windows", "windows server"],
+    "category": "development",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you work with Windows or Windows Server?" }],
+    "todo": ["Confirm, then remove \"draft\". The Junior IT Coordinator role may be evidence."]
+  },
+  {
+    "id": "azure",
+    "label": "Microsoft Azure",
+    "aliases": ["azure", "microsoft azure"],
+    "category": "cloud",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you use Azure?" }],
+    "todo": ["Confirm Azure, its depth and evidence, then remove \"draft\"."]
+  },
+  {
+    "id": "aws",
+    "label": "AWS",
+    "aliases": ["aws", "amazon web services"],
+    "category": "cloud",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you use AWS?" }],
+    "todo": ["Confirm AWS, its depth and evidence, then remove \"draft\"."]
+  },
+  {
+    "id": "iam",
+    "label": "Identity and access management",
+    "aliases": [
+      "iam",
+      "identity and access management",
+      "access management",
+      "identity management",
+      "active directory",
+      "entra id",
+      "azure ad",
+      "rbac",
+      "role-based access control"
+    ],
+    "category": "security",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you work on IAM? (course, Junior IT role?)" }],
+    "todo": ["Confirm IAM, its depth and evidence, then remove \"draft\"."]
+  },
+  {
+    "id": "vulnerability-management",
+    "label": "Vulnerability management",
+    "aliases": [
+      "vulnerability management",
+      "vulnerability assessment",
+      "vulnerability scanning",
+      "patch management"
+    ],
+    "category": "security",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you do vulnerability management? (York diploma?)" }],
+    "todo": ["Confirm, then remove \"draft\"."]
+  },
+  {
+    "id": "network-security",
+    "label": "Network security",
+    "aliases": [
+      "network security",
+      "firewall",
+      "firewalls",
+      "ids/ips",
+      "intrusion detection",
+      "tcp/ip",
+      "networking"
+    ],
+    "category": "security",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you study or use network security?" }],
+    "todo": ["Confirm, then remove \"draft\"."]
+  },
+  {
+    "id": "cloud-security",
+    "label": "Cloud security",
+    "aliases": ["cloud security"],
+    "category": "cloud",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: where did you study or use cloud security?" }],
+    "todo": ["Confirm, then remove \"draft\"."]
+  },
+  {
+    "id": "siem",
+    "label": "SIEM / log analysis",
+    "aliases": ["siem", "log analysis", "log monitoring", "log management", "security monitoring"],
+    "category": "security",
+    "depth": "study",
+    "draft": true,
+    "evidence": [
+      {
+        "note": "TODO: did the SOC masterclass or York diploma include hands-on SIEM work? Which tool?"
+      }
+    ],
+    "todo": [
+      "Not in the original skill list, but every SOC job asks for it. Confirm or delete. Vendor tools (Splunk, Sentinel, QRadar) are in known-terms.json; move any you've used into this skill's aliases."
+    ]
+  },
+  {
+    "id": "machine-learning",
+    "label": "Machine learning",
+    "aliases": ["machine learning", "ml", "deep learning"],
+    "category": "ai",
+    "depth": "study",
+    "draft": true,
+    "evidence": [{ "note": "TODO: did your MSc include machine learning? Any project?" }],
+    "todo": [
+      "Not in the original skill list. Kept as a draft so the site never calls it a gap or a match until you decide. Confirm or delete."
+    ]
+  }
+]

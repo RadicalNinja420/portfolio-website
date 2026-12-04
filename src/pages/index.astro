@@ -1,0 +1,116 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import JobMatcher from "../components/matcher/JobMatcher";
+import { getProfile, getProjects } from "../lib/content";
+import { getMatcherProps } from "../lib/matcher-data";
+import { formatPeriod } from "../lib/format";
+import { sortEducation, sortRoles } from "../lib/about";
+
+const profile = await getProfile();
+const siteUrl = Astro.site?.href.replace(/\/$/, "") ?? "";
+const matcherProps = await getMatcherProps(siteUrl);
+
+const featured = (await getProjects()).filter((p) => p.data.featured);
+
+const roles = sortRoles(await getCollection("experience", (r) => !r.data.draft));
+const education = sortEducation(await getCollection("education", (e) => !e.data.draft));
+
+const [firstName] = profile.name.split(" ");
+---
+
+<BaseLayout>
+  <section class="page-x" aria-labelledby="matcher-heading">
+    <div class="mx-auto max-w-page pt-6 sm:pt-12">
+      <p class="text-lg text-ink-muted">
+        I'm {profile.name}. {profile.headline.replace("&", "and")}, based in{" "}
+        {profile.location.split(",")[0]}.
+      </p>
+      <h1 id="matcher-heading" class="mt-3 max-w-[16ch] text-4xl">
+        Hiring? Paste your job description.
+      </h1>
+      <p class="mt-5 max-w-prose text-lg">
+        I'll show you which of my skills it asks for, the evidence behind each one, and where the
+        gaps are. Don't take my word for it. Check it yourself.
+      </p>
+
+      <div class="mt-10">
+        <JobMatcher client:load {...matcherProps} />
+      </div>
+    </div>
+  </section>
+
+  <section class="page-x mt-(--spacing-section)" aria-labelledby="projects-heading">
+    <div class="mx-auto max-w-page">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="projects-heading" class="text-2xl">
+          Things I've built
+        </h2>
+        <a href="/projects" class="text-sm">
+          All projects <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="mt-2 max-w-prose text-ink-muted">
+        Where there's a walkthrough or demo, it comes first on the project page, before the
+        write-up.
+      </p>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2" role="list">
+        {featured.map((p) => (
+          <li class="flex">
+            <ProjectCard id={p.id} project={p.data} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-x mt-(--spacing-section)" aria-labelledby="about-heading">
+    <div class="mx-auto grid max-w-page gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+      <div>
+        <h2 id="about-heading" class="text-2xl">
+          About {firstName}
+        </h2>
+        <a href="/about" class="mt-3 inline-block text-sm">
+          The longer version <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div>
+        {profile.bio && <p class="max-w-prose text-lg">{profile.bio}</p>}
+        <dl class:list={["grid gap-6 sm:grid-cols-2", profile.bio && "mt-8"]}>
+          <div>
+            <dt class="label">Work</dt>
+            <dd class="mt-2">
+              <ul class="space-y-2" role="list">
+                {roles.map((r) => (
+                  <li>
+                    {r.data.title}, {r.data.org}
+                    <span class="block text-sm text-ink-muted">
+                      {formatPeriod(r.data.start, r.data.end)}
+                      {r.data.nda && " · under NDA"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt class="label">Study</dt>
+            <dd class="mt-2">
+              <ul class="space-y-2" role="list">
+                {education.map((e) => (
+                  <li>
+                    {e.data.qualification}, {e.data.institution}
+                    <span class="block text-sm text-ink-muted">
+                      {formatPeriod(e.data.start, e.data.end)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

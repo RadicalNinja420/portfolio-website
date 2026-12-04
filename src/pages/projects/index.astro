@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getProjects } from "../../lib/content";
+import { groupProjects } from "../../lib/projects";
+
+const groups = groupProjects(await getProjects());
+---
+
+<BaseLayout
+  title="Projects"
+  description="Security and automation projects by Mohammed Abid: what's built, what's in progress and what's planned."
+>
+  <div class="page-x">
+    <div class="mx-auto max-w-page pt-6 sm:pt-12">
+      <h1 class="text-4xl">Projects</h1>
+      <p class="mt-4 max-w-prose text-lg">
+        What I've built, what I'm building now and what's planned. Each one is marked with where it
+        actually stands.
+      </p>
+
+      {groups.map((group) => (
+        <section class="mt-14 sm:mt-16" aria-labelledby={`group-${group.id}`}>
+          <h2 id={`group-${group.id}`} class="flex items-baseline gap-3 text-2xl">
+            {group.title}
+            <span class="font-sans text-sm font-normal text-ink-muted">{group.items.length}</span>
+          </h2>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2" role="list">
+            {group.items.map((p) => (
+              <li class="flex">
+                <ProjectCard id={p.id} project={p.data} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

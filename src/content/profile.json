@@ -1,0 +1,12 @@
+{
+  "mohammed": {
+    "name": "Mohammed Abid",
+    "headline": "Cybersecurity & AI Automation",
+    "location": "Dubai, UAE",
+    "email": "mohammedabid78@outlook.com",
+    "linkedin": "https://www.linkedin.com/in/mohammed-abid-5480b0146/",
+    "github": "https://github.com/RadicalNinja420",
+    "bio": "I work on cybersecurity and AI automation, based in Dubai. I started as the sole .NET developer at KSOFT, then did an MSc in Computer Science at Ontario Tech University and a Postgraduate Diploma in Cybersecurity at York University. Now I build security tools that do the repetitive work, like a SOC 2 compliance validator and an alert triage agent that runs on local models.",
+    "todo": []
+  }
+}
