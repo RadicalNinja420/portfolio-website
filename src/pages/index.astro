@@ -19,7 +19,7 @@ const education = sortEducation(await getCollection("education", (e) => !e.data.
 
 const [firstName] = profile.name.split(" ");
 
-const steps = ["Paste the posting", "Read the evidence", "Check it yourself"];
+const steps = ["Paste a job description", "Review the matches", "Verify the evidence"];
 
 const timeline = [
   {
@@ -58,9 +58,9 @@ const timeline = [
             id="matcher-heading"
             class="mt-5 text-[clamp(2.5rem,1.6rem+3.8vw,4.5rem)] leading-[1.03]"
           >
-            Hiring? Paste your{" "}
+            See how my experience matches{" "}
             <span class="relative inline-block whitespace-nowrap">
-              job description.
+              your role.
               <svg
                 class="pen-stroke pointer-events-none absolute -bottom-[0.14em] left-0 h-[0.22em] w-full overflow-visible text-accent"
                 viewBox="0 0 300 12"
@@ -80,8 +80,8 @@ const timeline = [
             </span>
           </h1>
           <p class="mt-7 max-w-[36rem] text-lg leading-relaxed">
-            I'll show you which of my skills it asks for, the evidence behind each one, and where
-            the gaps are. Don't take my word for it. Check it yourself.
+            Paste a job description below to see which of its requirements I meet, the evidence
+            behind each match, and where the gaps are.
           </p>
         </div>
 

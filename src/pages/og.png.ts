@@ -66,12 +66,12 @@ export const GET: APIRoute = async () => {
             letterSpacing: "-0.022em",
             maxWidth: 900,
           },
-          "Hiring? Paste your job description.",
+          "See how my experience matches your role.",
         ),
         el(
           "div",
           { display: "flex", marginTop: 28, fontSize: 32, color: inkMuted, maxWidth: 900 },
-          "See which of my skills it asks for, the evidence behind each one, and the gaps.",
+          "Paste a job description to see the requirements I meet, the evidence, and the gaps.",
         ),
       ]),
       el(
