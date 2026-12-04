@@ -53,19 +53,19 @@ After editing, run `npm run build` to check everything still holds together.
 
 ## Deploy
 
-The site is fully static: `npm run build` writes everything to `dist/`.
+The site is fully static: `npm run build` writes everything to `dist/`. It's live at <https://mohammed-abid.pages.dev>.
 
-### Option A: Cloudflare Pages with Git (recommended)
+The site's address (`SITE_URL`, used for canonical URLs, the sitemap and the social preview image) is set under `[vars]` in `wrangler.toml`. Because that file exists, Cloudflare ignores build variables set in its dashboard, so change it there, not in Cloudflare.
+
+### Option A: Cloudflare Pages with Git (how it's set up now)
 
 1. Push this folder to a GitHub or GitLab repository.
-2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
-3. Build settings:
-   - Framework preset: **Astro**
+2. In the Cloudflare dashboard, go to **Workers & Pages → Create application → Pages → Import an existing Git repository**, and pick the repository.
+3. Project name: `mohammed-abid` (matching `wrangler.toml`).
+4. Build settings:
    - Build command: `npm run build`
    - Build output directory: `dist`
-4. Environment variables (Production and Preview):
-   - `SITE_URL`: the site's public address, e.g. `https://mohammed-abid.pages.dev` or your own domain. It's used for canonical URLs, the sitemap and the social preview image. The build warns if it's missing.
-5. Save and deploy. Every push to the production branch redeploys; other branches get preview URLs.
+5. Save and deploy. Every push to the production branch (`main`) redeploys; other branches get preview URLs.
 
 Cloudflare picks up the Node version from `.node-version`.
 
@@ -73,16 +73,14 @@ Cloudflare picks up the Node version from `.node-version`.
 
 ```sh
 npx wrangler login                 # once
-SITE_URL=https://your-domain npm run deploy
+npm run deploy
 ```
 
-On Windows PowerShell, set the variable first: `$env:SITE_URL = "https://your-domain"; npm run deploy`.
-
-`wrangler.toml` sets the project name (`mohammed-abid`) and output directory. Wrangler creates the project on the first deploy.
+`wrangler.toml` sets the project name (`mohammed-abid`) and output directory. A local build doesn't read `wrangler.toml`, so it uses the fallback address in `astro.config.mjs`. Keep the two the same.
 
 ### Custom domain
 
-In the Pages project, open **Custom domains → Set up a domain**. Then set `SITE_URL` to that domain, update the fallback in `astro.config.mjs`, and redeploy.
+In the Pages project, open **Custom domains → Set up a domain**. Then change `SITE_URL` in `wrangler.toml` and the fallback in `astro.config.mjs` to the new address, commit and push.
 
 ### What ships with the build
 

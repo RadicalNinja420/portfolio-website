@@ -7,15 +7,16 @@ import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import { stripHtmlComments } from "./src/lib/strip-html-comments.mjs";
 
-// TODO: replace with the real domain once it is chosen (also used for the
-// sitemap, canonical URLs and Open Graph). Can be overridden with SITE_URL.
+// The site's public address, used for the sitemap, canonical URLs and Open
+// Graph. Cloudflare builds get SITE_URL from [vars] in wrangler.toml; this
+// fallback covers local builds. Update both when a custom domain is added.
 const SITE_URL = process.env.SITE_URL ?? "https://mohammed-abid.pages.dev";
 
 // Cloudflare Pages sets CF_PAGES=1 during builds. Without SITE_URL there, the
-// canonical URLs, sitemap and preview image would point at the placeholder.
+// canonical URLs, sitemap and preview image would use the fallback above.
 if (process.env.CF_PAGES && !process.env.SITE_URL) {
   console.warn(
-    `[site] SITE_URL is not set; using ${SITE_URL}. Set it in the Pages project settings.`,
+    `[site] SITE_URL is not set; using ${SITE_URL}. Set it under [vars] in wrangler.toml.`,
   );
 }
 

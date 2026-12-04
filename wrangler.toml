@@ -1,5 +1,11 @@
-# Cloudflare Pages project settings, used by `npx wrangler pages deploy`.
-# With Git integration, set the same values in the Cloudflare dashboard (see README).
+# Cloudflare Pages project settings. Pages reads this file for Git builds and
+# for `npx wrangler pages deploy`. Because it exists, build variables set in
+# the Cloudflare dashboard are ignored: set them under [vars] here instead.
 name = "mohammed-abid"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-01"
+
+[vars]
+# The site's public address: canonical URLs, sitemap, social preview image.
+# Change it when you add a custom domain (and the fallback in astro.config.mjs).
+SITE_URL = "https://mohammed-abid.pages.dev"
