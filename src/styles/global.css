@@ -237,12 +237,148 @@
   animation: report-in var(--duration-base) var(--ease-out-soft);
 }
 
-/* Respect reduced motion: kill transitions and smooth scrolling. */
+/* ---------- The annotated dossier ----------
+ * Every effect below is CSS only (transform, opacity, background-size), so it
+ * costs no JavaScript and never moves layout. Reduced motion shows the end state.
+ */
+
+/* Hero: an amber pen stroke draws itself under "job description". */
+.pen-stroke path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pen-draw 900ms var(--ease-out-soft) 300ms forwards;
+}
+
+@keyframes pen-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The posting: highlighter for matches, dotted for studied, dashed for gaps. */
+.ann {
+  background-color: transparent;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  transition: box-shadow var(--duration-fast) var(--ease-out-soft);
+}
+
+.ann-matched {
+  padding-inline: 0.12em;
+  background-image: linear-gradient(var(--accent-wash), var(--accent-wash));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.ann-partial {
+  text-decoration: underline dotted var(--accent) 2px;
+  text-underline-offset: 0.28em;
+}
+
+.ann-gap {
+  text-decoration: underline dashed var(--ink-muted) 1px;
+  text-underline-offset: 0.28em;
+}
+
+.ann[data-active] {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Highlights sweep in one after another; --i is the phrase's order. */
+.annotating .ann-matched {
+  animation: highlighter 520ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+
+@keyframes highlighter {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/* Margin notes slide in beside the text, in the same order. */
+.note-in {
+  animation: note-in 380ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 260ms);
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+/* Tally: the coverage bar fills segment by segment. */
+.seg-in {
+  transform-origin: left center;
+  animation: seg-in 280ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 35ms + 200ms);
+}
+
+@keyframes seg-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Tally: numbers count up from 0 to --to. Browsers without @property just
+   show the final number. */
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.count-up {
+  --n: var(--to);
+  counter-reset: n var(--n);
+  animation: count-up 900ms var(--ease-out-soft) 200ms both;
+}
+
+.count-up::after {
+  content: counter(n);
+}
+
+@keyframes count-up {
+  from {
+    --n: 0;
+  }
+  to {
+    --n: var(--to);
+  }
+}
+
+/* Sections ease in as they scroll into view, where the browser supports
+   scroll-driven animation. Elsewhere they are simply there. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Respect reduced motion: kill transitions and smooth scrolling, and show
+   every animation's end state straight away. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

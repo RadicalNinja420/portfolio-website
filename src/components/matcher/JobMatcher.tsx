@@ -53,7 +53,7 @@ export default function JobMatcher(props: MatcherProps) {
 
   return (
     <div>
-      <div className="relative">
+      <div className="rounded-lg border border-field bg-surface p-1.5 shadow-[0_6px_28px_-12px_rgb(26_25_23/0.18)] transition-[border-color,box-shadow] duration-(--duration-base) focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--accent-wash),0_6px_28px_-12px_rgb(26_25_23/0.18)]">
         <label htmlFor="job-description" className="sr-only">
           Job description to check
         </label>
@@ -68,13 +68,13 @@ export default function JobMatcher(props: MatcherProps) {
           aria-describedby={privacyId}
           placeholder="Paste the full job posting here."
           spellCheck={false}
-          rows={9}
-          className="block min-h-48 w-full resize-y rounded-lg border border-field bg-surface px-4 py-3.5 text-base text-ink placeholder:text-ink-muted sm:px-5 sm:py-4"
+          rows={8}
+          className="block min-h-44 w-full resize-y rounded-md bg-transparent px-3.5 py-3 text-base text-ink placeholder:text-ink-muted focus-visible:outline-offset-1 sm:px-4 sm:py-3.5"
         />
       </div>
 
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <p id={privacyId} className="text-sm text-ink-muted">
+        <p id={privacyId} className="font-mono text-xs text-ink-muted">
           Checked right here in your browser. The text is never sent or saved.
         </p>
         {text && (
@@ -89,7 +89,7 @@ export default function JobMatcher(props: MatcherProps) {
       </div>
 
       <div
-        className="mt-6 flex flex-wrap items-center gap-2"
+        className="mt-7 flex flex-wrap items-center gap-2"
         role="group"
         aria-label="Sample job descriptions"
       >
@@ -100,7 +100,7 @@ export default function JobMatcher(props: MatcherProps) {
             type="button"
             onClick={() => loadSample(s.id)}
             aria-pressed={sampleId === s.id}
-            className="rounded-md border border-field px-3 py-1.5 text-sm text-ink transition-colors duration-(--duration-fast) hover:bg-surface aria-pressed:border-accent aria-pressed:bg-accent-wash"
+            className="rounded-full border border-field px-4 py-1.5 text-sm text-ink transition-[background-color,border-color,transform] duration-(--duration-fast) hover:bg-surface active:scale-[0.98] aria-pressed:border-accent aria-pressed:bg-accent-wash"
           >
             {s.button}
           </button>

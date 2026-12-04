@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # Local Claude Code / editor-session settings
 .claude/
+
+# Superdesign working files (design context, drafts, temp HTML)
+.superdesign/
