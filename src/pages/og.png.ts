@@ -60,13 +60,14 @@ export const GET: APIRoute = async () => {
           "div",
           {
             display: "flex",
+            flexDirection: "column",
             fontFamily: "Display",
             fontSize: 84,
             lineHeight: 1.04,
             letterSpacing: "-0.022em",
             maxWidth: 900,
           },
-          "See how my experience matches your role.",
+          [el("div", {}, "Your requirements."), el("div", {}, "My evidence.")],
         ),
         el(
           "div",
