@@ -51,12 +51,20 @@ export default function JobMatcher(props: MatcherProps) {
     textareaRef.current?.focus();
   };
 
+  const lineCount = text ? text.split("\n").length : 0;
+
   return (
     <div>
-      <div className="rounded-lg border border-field bg-surface p-1.5 shadow-[0_6px_28px_-12px_rgb(26_25_23/0.18)] transition-[border-color,box-shadow] duration-(--duration-base) focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--accent-wash),0_6px_28px_-12px_rgb(26_25_23/0.18)]">
-        <label htmlFor="job-description" className="sr-only">
-          Job description to check
-        </label>
+      <div className="pane transition-[border-color,box-shadow] duration-(--duration-base) focus-within:border-accent focus-within:shadow-[0_0_0_1px_var(--accent)]">
+        <div className="pane-bar justify-between">
+          <label htmlFor="job-description">
+            <span className="sr-only">Job description to check: </span>
+            job-description.txt
+          </label>
+          <span aria-hidden="true">
+            {lineCount > 0 ? `${lineCount} ${lineCount === 1 ? "line" : "lines"}` : "empty"}
+          </span>
+        </div>
         <textarea
           ref={textareaRef}
           id="job-description"
@@ -69,7 +77,7 @@ export default function JobMatcher(props: MatcherProps) {
           placeholder="Paste the full job posting here."
           spellCheck={false}
           rows={8}
-          className="block min-h-44 w-full resize-y rounded-md bg-transparent px-3.5 py-3 text-base text-ink placeholder:text-ink-muted focus-visible:outline-offset-1 sm:px-4 sm:py-3.5"
+          className="block min-h-44 w-full resize-y rounded-b-[inherit] bg-transparent px-4 py-3.5 font-mono text-sm leading-relaxed text-ink placeholder:text-ink-muted focus-visible:outline-none sm:px-5"
         />
       </div>
 
@@ -81,7 +89,7 @@ export default function JobMatcher(props: MatcherProps) {
           <button
             type="button"
             onClick={clear}
-            className="text-sm text-ink-muted underline decoration-1 underline-offset-4 hover:text-ink"
+            className="font-mono text-xs text-ink-muted underline decoration-1 underline-offset-4 hover:text-ink"
           >
             Clear
           </button>
@@ -89,20 +97,20 @@ export default function JobMatcher(props: MatcherProps) {
       </div>
 
       <div
-        className="mt-7 flex flex-wrap items-center gap-2"
+        className="mt-6 flex flex-wrap items-center gap-2"
         role="group"
         aria-label="Sample job descriptions"
       >
-        <span className="mr-1 text-sm text-ink-muted">No posting to hand?</span>
+        <span className="mr-1 text-sm text-ink-muted">No posting to hand? Try a sample:</span>
         {samples.map((s) => (
           <button
             key={s.id}
             type="button"
             onClick={() => loadSample(s.id)}
             aria-pressed={sampleId === s.id}
-            className="rounded-full border border-field px-4 py-1.5 text-sm text-ink transition-[background-color,border-color,transform] duration-(--duration-fast) hover:bg-surface active:scale-[0.98] aria-pressed:border-accent aria-pressed:bg-accent-wash"
+            className="rounded-md border border-field px-3 py-1.5 font-mono text-xs text-ink transition-[background-color,border-color,transform] duration-(--duration-fast) hover:bg-surface active:scale-[0.98] aria-pressed:border-accent aria-pressed:bg-accent-wash"
           >
-            {s.button}
+            {s.button.replace(/^Try an? /, "")}
           </button>
         ))}
       </div>
@@ -125,20 +133,28 @@ export default function JobMatcher(props: MatcherProps) {
   );
 }
 
+/** Before anything is pasted: the three kinds of line the diff will show. */
 function HowItWorks() {
   const items = [
     [
+      "+",
+      "text-add",
       "Matched",
       "Skills I've used at work or built something with, each with evidence you can check.",
     ],
-    ["Studied", "Things I've learned on a course but not used in a project yet."],
-    ["Not yet", "Requirements I recognise but don't have. Named, not hidden."],
+    ["~", "text-mod", "Studied", "Things I've learned on a course but not used in a project yet."],
+    ["−", "text-del", "Not yet", "Requirements I recognise but don't have. Named, not hidden."],
   ] as const;
   return (
-    <dl className="mt-14 grid gap-6 border-t border-rule pt-8 sm:grid-cols-3 sm:gap-8">
-      {items.map(([term, desc]) => (
-        <div key={term}>
-          <dt className="font-display text-lg font-semibold tracking-tight">{term}</dt>
+    <dl className="mt-10 grid gap-6 sm:grid-cols-3 sm:gap-8">
+      {items.map(([mark, tone, term, desc]) => (
+        <div key={term} className="border-t border-rule pt-4">
+          <dt className="flex items-baseline gap-2 font-display text-lg font-semibold tracking-tight">
+            <span className={`font-mono ${tone}`} aria-hidden="true">
+              {mark}
+            </span>
+            {term}
+          </dt>
           <dd className="mt-1 text-sm text-ink-muted">{desc}</dd>
         </div>
       ))}

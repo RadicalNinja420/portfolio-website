@@ -11,19 +11,19 @@ const { status, nda = false } = Astro.props;
 
 // Filled dot: exists and works. Ring: not finished. Dashed ring: not started.
 const dot = {
-  live: "bg-accent",
-  built: "bg-ink",
-  prototype: "bg-ink",
+  live: "bg-add",
+  built: "bg-add",
+  prototype: "bg-accent",
   done: "bg-ink-muted",
-  "in-progress": "border-[1.5px] border-accent",
+  "in-progress": "border-[1.5px] border-mod",
   planned: "border-[1.5px] border-dashed border-ink-muted",
 }[status];
 ---
 
-<span class="inline-flex items-center gap-x-3 text-xs font-medium text-ink-muted">
-  <span class="inline-flex items-center gap-1.5">
+<span class="inline-flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
+  <span class="inline-flex items-center gap-1.5 rounded-full border border-rule px-2.5 py-0.5">
     <span class:list={["size-2 rounded-full", dot]} aria-hidden="true"></span>
     {projectStatusLabel[status]}
   </span>
-  {nda && <span>Under NDA</span>}
+  {nda && <span class="rounded-full border border-rule px-2.5 py-0.5">Under NDA</span>}
 </span>

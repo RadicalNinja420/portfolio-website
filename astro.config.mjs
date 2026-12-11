@@ -50,5 +50,10 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Vite inlines small files as data: URLs, and the CSP (font-src 'self')
+      // blocks those. Keep every font a real file; other small assets may inline.
+      assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
+    },
   },
 });

@@ -13,8 +13,9 @@ const groups = groupProjects(await getProjects());
 >
   <div class="page-x">
     <div class="mx-auto max-w-page pt-6 sm:pt-12">
-      <h1 class="text-4xl">Projects</h1>
-      <p class="mt-4 max-w-prose text-lg">
+      <p class="comment">projects/</p>
+      <h1 class="mt-2 text-4xl">Projects</h1>
+      <p class="mt-4 max-w-prose text-lg text-ink-muted">
         What I've built, what I'm building now and what's planned. Each one is marked with where it
         actually stands.
       </p>
@@ -23,7 +24,7 @@ const groups = groupProjects(await getProjects());
         <section class="mt-14 sm:mt-16" aria-labelledby={`group-${group.id}`}>
           <h2 id={`group-${group.id}`} class="flex items-baseline gap-3 text-2xl">
             {group.title}
-            <span class="font-sans text-sm font-normal text-ink-muted">{group.items.length}</span>
+            <span class="font-mono text-sm font-normal text-ink-muted">({group.items.length})</span>
           </h2>
           <ul class="mt-6 grid gap-4 sm:grid-cols-2" role="list">
             {group.items.map((p) => (

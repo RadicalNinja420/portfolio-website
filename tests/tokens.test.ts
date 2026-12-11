@@ -28,16 +28,35 @@ const themes = {
   dark: readBlock('[data-theme="dark"]'),
 };
 
+// The syntax colours for strings and numbers reuse add and mod, so they're covered above.
+
 // [foreground, background, minimum ratio]
 const pairs: [string, string, number][] = [
   ["ink", "paper", 4.5],
   ["ink", "surface", 4.5],
   ["ink-muted", "paper", 4.5],
   ["ink-muted", "surface", 4.5],
+  ["ink", "sunken", 4.5],
+  ["ink-muted", "sunken", 4.5],
   ["accent-ink", "paper", 4.5],
   ["accent-ink", "surface", 4.5],
   ["ink", "accent-wash", 4.5],
   ["on-accent", "accent", 4.5],
+  // Diff colours: the +, ~ and − marks and labels are text, on the page and on their wash.
+  ["add", "paper", 4.5],
+  ["add", "surface", 4.5],
+  ["add", "add-wash", 4.5],
+  ["ink", "add-wash", 4.5],
+  ["mod", "paper", 4.5],
+  ["mod", "surface", 4.5],
+  ["mod", "mod-wash", 4.5],
+  ["ink", "mod-wash", 4.5],
+  ["del", "paper", 4.5],
+  ["del", "surface", 4.5],
+  ["del", "del-wash", 4.5],
+  ["ink", "del-wash", 4.5],
+  // Syntax colour in the code window.
+  ["keyword", "surface", 4.5],
   // Non-text UI (focus ring, match marks) needs 3:1.
   ["accent", "paper", 3],
   ["accent", "surface", 3],

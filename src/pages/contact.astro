@@ -33,24 +33,25 @@ const channels = [
   <div class="page-x">
     <div class="mx-auto max-w-page pt-6 sm:pt-12">
       <header class="max-w-prose">
-        <h1 class="text-4xl">Contact</h1>
+        <p class="comment">contact.md</p>
+        <h1 class="mt-2 text-4xl">Contact</h1>
         <p class="mt-5 text-lg">
           Email me about a role, a project or anything on this site. I'm based in {city}.
         </p>
         <p class="mt-4 text-ink-muted">
-          Recruiting for a role? Try the <a href="/">job matcher on the homepage</a> first. Its
-          email button starts your message with the match result.
+          Recruiting for a role? Try the <a href="/#match">job matcher on the homepage</a> first.
+          Its email button starts your message with the match result.
         </p>
       </header>
 
-      <ul class="mt-12 max-w-3xl divide-y divide-rule border-y border-rule" role="list">
+      <ul class="pane mt-12 max-w-3xl divide-y divide-rule px-5 sm:px-8" role="list">
         {channels.map((c) => (
           <li class="grid gap-x-8 gap-y-1 py-6 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-baseline">
             <p class="label">{c.label}</p>
             <div class="min-w-0">
               <a
                 href={c.href}
-                class="font-display text-lg font-semibold tracking-tight break-words sm:text-2xl"
+                class="font-mono text-base font-medium break-words sm:text-xl"
                 rel={c.href.startsWith("http") ? "me noopener" : undefined}
               >
                 {c.text}

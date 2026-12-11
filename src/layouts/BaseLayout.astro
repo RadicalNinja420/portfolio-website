@@ -22,7 +22,7 @@ const ogImage = absoluteUrl("/og.png", Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,8 +35,8 @@ const ogImage = absoluteUrl("/og.png", Astro.site);
     )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
     <meta name="generator" content={Astro.generator} />
 
     <meta property="og:type" content="website" />
@@ -52,7 +52,7 @@ const ogImage = absoluteUrl("/og.png", Astro.site);
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content={`${profile.name}: Your requirements. My evidence.`}
+          content={`${profile.name}: I build security tools that do the repetitive work.`}
         />
       </>
     )}
@@ -60,17 +60,16 @@ const ogImage = absoluteUrl("/og.png", Astro.site);
 
     <!--
       Set the theme before first paint to avoid a flash.
-      Order: saved choice > system preference > light.
+      Dark is the default; a saved choice from the theme switch wins.
     -->
     <script is:inline>
       (() => {
-        let theme = "light";
+        let theme = "dark";
         try {
           const saved = localStorage.getItem("theme");
           if (saved === "light" || saved === "dark") theme = saved;
-          else if (window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
         } catch {
-          // Storage blocked: fall through to light.
+          // Storage blocked: stay on dark.
         }
         document.documentElement.dataset.theme = theme;
       })();

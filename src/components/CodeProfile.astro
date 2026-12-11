@@ -1,0 +1,127 @@
+---
+/**
+ * The homepage's signature: a `profile.ts` file in an editor pane, with line
+ * numbers and syntax colours, built from the real content (profile,
+ * projects, experience, education). Nothing here is typed in by hand, so it
+ * can't drift from the rest of the site.
+ *
+ * The code is decoration for sighted visitors; screen readers get the same
+ * facts as one plain sentence.
+ */
+import { getCollection } from "astro:content";
+import { getProfile, getProjects } from "../lib/content";
+import { sortEducation, sortRoles } from "../lib/about";
+
+type Kind = "key" | "prop" | "str" | "punct" | "plain";
+type Token = [Kind, string];
+
+const profile = await getProfile();
+const projects = await getProjects();
+const roles = sortRoles(await getCollection("experience", (r) => !r.data.draft));
+const education = sortEducation(await getCollection("education", (e) => !e.data.draft));
+
+/** "Friday: local-first AI workspace" -> "Friday" keeps lines short. */
+const shortName = (name: string) => (name.split(":")[0] ?? name).trim();
+
+const building = projects
+  .filter((p) => p.data.status === "in-progress")
+  .map((p) => shortName(p.data.name));
+const built = projects
+  .filter((p) => ["live", "built", "prototype"].includes(p.data.status))
+  .map((p) => shortName(p.data.name));
+
+// Only languages and tools that appear in a non-planned project's stack.
+const used = new Set(
+  projects.filter((p) => p.data.status !== "planned").flatMap((p) => p.data.stack),
+);
+const stack = ["Python", "TypeScript", "Ollama", "React", "Express", "SQLite"]
+  .filter((t) => used.has(t))
+  .slice(0, 3);
+
+const degree = education.find((e) => /^MSc|^Master/.test(e.data.qualification));
+const firstRole = roles.at(-1);
+
+const q = (s: string): Token => ["str", JSON.stringify(s)];
+const field = (name: string, value: Token[]): Token[][] => [
+  [["plain", "  "], ["prop", name], ["punct", ": "], ...value, ["punct", ","]],
+];
+/** Lists stay on one line while they fit; longer ones get a line per item. */
+const INLINE_MAX = 44;
+const list = (name: string, items: string[]): Token[][] => {
+  const inline = `  ${name}: [${items.map((i) => JSON.stringify(i)).join(", ")}],`;
+  if (inline.length <= INLINE_MAX) {
+    const parts = items.flatMap((i, n): Token[] => (n ? [["punct", ", "], q(i)] : [q(i)]));
+    return field(name, [["punct", "["], ...parts, ["punct", "]"]]);
+  }
+  return [
+    [
+      ["plain", "  "],
+      ["prop", name],
+      ["punct", ": ["],
+    ],
+    ...items.map((i): Token[] => [["plain", "    "], q(i), ["punct", ","]]),
+    [
+      ["plain", "  "],
+      ["punct", "],"],
+    ],
+  ];
+};
+
+const lines: Token[][] = [
+  [
+    ["key", "export const "],
+    ["plain", "mohammed "],
+    ["punct", "= {"],
+  ],
+  ...field("role", [q(profile.headline)]),
+  ...field("based", [q(profile.location)]),
+  ...(stack.length ? list("stack", stack) : []),
+  ...(building.length ? list("building", building) : []),
+  ...(built.length ? list("built", built) : []),
+  ...(degree ? field("studied", [q(`${degree.data.qualification}`)]) : []),
+  ...(firstRole
+    ? field("started", [q(`${firstRole.data.title}, ${firstRole.data.org.split(" ")[0]}`)])
+    : []),
+  [["punct", "};"]],
+];
+
+const spoken = [
+  `${profile.name}: ${profile.headline}, based in ${profile.location}.`,
+  building.length ? `Building ${building.join(" and ")}.` : "",
+  built.length ? `Built ${built.join(" and ")}.` : "",
+  stack.length ? `Works with ${stack.join(", ")}.` : "",
+  degree ? `Studied ${degree.data.qualification}.` : "",
+  firstRole ? `Started as ${firstRole.data.title} at ${firstRole.data.org}.` : "",
+]
+  .filter(Boolean)
+  .join(" ");
+
+const cls: Record<Kind, string | undefined> = {
+  key: "tok-key",
+  prop: "tok-prop",
+  str: "tok-str",
+  punct: "tok-punct",
+  plain: undefined,
+};
+---
+
+<figure class="pane overflow-hidden">
+  <figcaption class="pane-bar">
+    <span class="flex gap-1.5" aria-hidden="true">
+      <span class="size-2.5 rounded-full bg-rule"></span>
+      <span class="size-2.5 rounded-full bg-rule"></span>
+      <span class="size-2.5 rounded-full bg-rule"></span>
+    </span>
+    <span aria-hidden="true">profile.ts</span>
+    <span class="sr-only">{spoken}</span>
+    <span class="ml-auto" aria-hidden="true">
+      TypeScript
+    </span>
+  </figcaption>
+  <pre
+    class="py-4 text-[0.8125rem] leading-[1.75] whitespace-pre-wrap sm:text-sm"
+    aria-hidden="true"
+  ><code class="grid">{lines.map((tokens, i) => (
+      <span class="code-line grid grid-cols-[2.75rem_minmax(0,1fr)] pr-4"><span class="pr-4 text-right text-ink-muted select-none">{i + 1}</span><span>{tokens.map(([kind, text]) => <span class={cls[kind]}>{text}</span>)}{i === lines.length - 1 && <span class="caret" />}</span></span>
+    ))}</code></pre>
+</figure>

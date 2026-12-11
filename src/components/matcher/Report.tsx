@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ClientSkill, ClientTerm } from "../../lib/client-types";
 import { depthLabel } from "../../lib/format";
 import {
   coverageLine,
   messages,
   type Coverage,
+  type GapMatch,
   type MatchResult,
   type SkillMatch,
 } from "../../lib/matcher";
@@ -20,25 +21,53 @@ interface ReportProps {
   mailto: string;
 }
 
-/** Wide screens put the notes in the margin; below this they stack. */
-const MARGIN_QUERY = "(min-width: 64rem)";
-/** How long the first highlight-and-annotate sequence is allowed to play. */
-const ANNOTATE_MS = 2600;
+/** How long the first line-by-line entrance is allowed to play. */
+const ENTRANCE_MS = 2400;
+
+type Line =
+  | { kind: "matched" | "partial"; id: string; match: SkillMatch<ClientSkill> }
+  | { kind: "gap"; id: string; gap: GapMatch<ClientTerm> };
+
+const sign = { matched: "+", partial: "~", gap: "−" } as const;
+const signName = { matched: "Matched", partial: "Studied", gap: "Not yet" } as const;
+
+const rowTone = {
+  matched: "bg-add-wash/45",
+  partial: "bg-mod-wash/45",
+  gap: "bg-del-wash/35",
+} as const;
+const signTone = { matched: "text-add", partial: "text-mod", gap: "text-del" } as const;
 
 export function Report({ result, summary, mailto }: ReportProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
 
-  // Play the sweep once, when the report first appears. Later edits to the
-  // text update instantly instead of re-animating every phrase.
-  const [annotating, setAnnotating] = useState(true);
+  // Play the entrance once, when the report first appears. Later edits to the
+  // text update instantly instead of re-animating every line.
+  const [entering, setEntering] = useState(true);
   useEffect(() => {
-    const t = window.setTimeout(() => setAnnotating(false), ANNOTATE_MS);
+    const t = window.setTimeout(() => setEntering(false), ENTRANCE_MS);
     return () => window.clearTimeout(t);
   }, []);
 
+  // One diff line per recognised requirement: + then ~ then −, each group in
+  // the order it first appears in the posting.
+  const lines: Line[] = useMemo(() => {
+    const first = (m: SkillMatch<ClientSkill>) => Math.min(...m.hits.map((h) => h.start));
+    const byFirst = (a: SkillMatch<ClientSkill>, b: SkillMatch<ClientSkill>) => first(a) - first(b);
+    return [
+      ...[...result.matched]
+        .sort(byFirst)
+        .map((match): Line => ({ kind: "matched", id: match.skill.id, match })),
+      ...[...result.partial]
+        .sort(byFirst)
+        .map((match): Line => ({ kind: "partial", id: match.skill.id, match })),
+      ...result.gaps.map((gap): Line => ({ kind: "gap", id: gap.term.id, gap })),
+    ];
+  }, [result.matched, result.partial, result.gaps]);
+
   if (result.status === "no-terms") {
     return (
-      <section className="report-in mt-14 border-t border-rule pt-8" aria-label="Match result">
+      <section className="report-in pane mt-6 p-6" aria-label="Match result">
         <p className="font-display text-xl font-semibold tracking-tight">{messages.noTerms}</p>
         {result.truncated && <p className="mt-3 text-sm text-ink-muted">{messages.truncated}</p>}
       </section>
@@ -49,325 +78,204 @@ export function Report({ result, summary, mailto }: ReportProps) {
 
   return (
     <section
-      className={`report-in mt-14 border-t border-rule pt-8 ${annotating ? "annotating" : ""}`}
+      className={`report-in pane mt-6 overflow-hidden ${entering ? "diff-in" : ""}`}
       aria-labelledby="report-heading"
     >
-      <p className="label">The match</p>
-      <h2 id="report-heading" className="mt-2 text-2xl sm:text-3xl">
-        {coverageLine(coverage)}
-      </h2>
-      {result.truncated && <p className="mt-3 text-sm text-ink-muted">{messages.truncated}</p>}
-
-      <div className="z-10 mt-6 border-y border-rule bg-paper/92 py-3 backdrop-blur-sm sm:sticky sm:top-0">
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-          <Tally coverage={coverage} animate={annotating} />
-          <Actions summary={summary} mailto={mailto} />
-        </div>
+      <div className="pane-bar justify-between">
+        <span aria-hidden="true">match.diff</span>
+        <Tally coverage={coverage} animate={entering} />
       </div>
 
-      <Annotated
-        result={result}
-        activeId={activeId}
-        onActive={setActiveId}
-        gaps={
-          result.gaps.length > 0 && (
-            <div className="border-t border-rule pt-7">
-              <h3 className="flex items-baseline gap-3 text-xl">
-                Not yet
-                <span className="font-mono text-sm font-normal text-ink-muted">
-                  {result.gaps.length}
-                </span>
-              </h3>
-              <p className="mt-1 text-sm text-ink-muted">{messages.gapsIntro}</p>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Gaps">
-                {result.gaps.map((g) => (
-                  <li
-                    key={g.term.id}
-                    onMouseEnter={() => setActiveId(g.term.id)}
-                    onMouseLeave={() => setActiveId(null)}
-                    className="rounded-sm bg-rule/45 px-2 py-1 font-mono text-xs text-ink-muted"
-                  >
-                    {g.term.label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
-      />
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b border-rule px-5 py-5 sm:px-6">
+        <div>
+          <h2 id="report-heading" className="text-2xl">
+            {coverageLine(coverage)}
+          </h2>
+          {result.truncated && <p className="mt-2 text-sm text-ink-muted">{messages.truncated}</p>}
+          <Bar coverage={coverage} animate={entering} />
+        </div>
+        <Actions summary={summary} mailto={mailto} />
+      </div>
+
+      <ol
+        className="py-2 font-mono text-[0.8125rem] leading-relaxed"
+        aria-label="Each recognised requirement: matched, studied or not yet"
+        onMouseLeave={() => setActiveId(null)}
+      >
+        {lines.map((line, i) => (
+          <DiffLine
+            key={`${line.kind}-${line.id}`}
+            line={line}
+            index={i}
+            active={activeId === line.id}
+            onActive={setActiveId}
+          />
+        ))}
+      </ol>
+
+      <details className="group border-t border-rule">
+        <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-3.5 font-mono text-xs text-ink-muted hover:text-ink sm:px-6 [&::-webkit-details-marker]:hidden">
+          <span
+            className="inline-block transition-transform duration-(--duration-fast) group-open:rotate-90"
+            aria-hidden="true"
+          >
+            ▸
+          </span>
+          Show the posting with each requirement marked
+        </summary>
+        <div className="px-5 pb-6 sm:px-6">
+          <Posting result={result} activeId={activeId} onActive={setActiveId} />
+        </div>
+      </details>
     </section>
   );
 }
 
-/* ---------- Tally: counts that count up, and a bar that fills in ---------- */
+/* ---------- One line of the diff ---------- */
+
+function DiffLine({
+  line,
+  index,
+  active,
+  onActive,
+}: {
+  line: Line;
+  index: number;
+  active: boolean;
+  onActive: (id: string | null) => void;
+}) {
+  const { kind } = line;
+  return (
+    <li
+      className={`diff-line grid grid-cols-[2.5rem_1.5rem_minmax(0,1fr)] py-1.5 pr-4 transition-colors duration-(--duration-fast) sm:grid-cols-[3rem_1.75rem_minmax(0,1fr)] sm:pr-6 ${
+        active ? "bg-accent-wash" : rowTone[kind]
+      }`}
+      style={{ "--i": Math.min(index, 30) } as React.CSSProperties}
+      onMouseEnter={() => onActive(line.id)}
+      onFocus={() => onActive(line.id)}
+      onBlur={() => onActive(null)}
+    >
+      <span className="pr-3 text-right text-ink-muted select-none" aria-hidden="true">
+        {index + 1}
+      </span>
+      <span className={`font-semibold ${signTone[kind]}`} aria-hidden="true">
+        {sign[kind]}
+      </span>
+      <div className="min-w-0">
+        <span className="sr-only">{signName[kind]}: </span>
+        {line.kind === "gap" ? (
+          <p>
+            <span className="font-sans text-[0.9375rem] text-ink">{line.gap.term.label}</span>
+            <span className="text-ink-muted"> // not yet</span>
+          </p>
+        ) : (
+          <SkillDetail match={line.match} />
+        )}
+      </div>
+    </li>
+  );
+}
+
+function SkillDetail({ match }: { match: SkillMatch<ClientSkill> }) {
+  const { skill, hits } = match;
+  const found = foundAs(hits);
+  return (
+    <>
+      <p>
+        <span className="font-sans text-[0.9375rem] font-semibold text-ink">{skill.label}</span>
+        <span className="text-ink-muted">
+          {" "}
+          // {depthLabel[skill.depth].toLowerCase()}, in the posting as{" "}
+          {found.map((f) => `“${f}”`).join(", ")}
+        </span>
+      </p>
+      {skill.evidence.length > 0 && (
+        <ul className="mt-1 mb-0.5 space-y-0.5 font-sans text-sm leading-snug text-ink-muted">
+          {skill.evidence.map((ev, i) => (
+            <li key={i} className="flex gap-2">
+              <span aria-hidden="true">└</span>
+              <span>
+                {ev.note}
+                {ev.href && ev.source && (
+                  <>
+                    {" "}
+                    <a href={ev.href}>
+                      {ev.source}
+                      <span aria-hidden="true">{" "}→</span>
+                    </a>
+                  </>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+/* ---------- Tally: +8 ~1 −11, counting up ---------- */
 
 function Tally({ coverage, animate }: { coverage: Coverage; animate: boolean }) {
   const parts = [
-    ["Matched", coverage.matched],
-    ["Studied", coverage.partial],
-    ["Not yet", coverage.gaps],
+    ["matched", coverage.matched],
+    ["partial", coverage.partial],
+    ["gap", coverage.gaps],
   ] as const;
 
+  return (
+    <p className="flex gap-3">
+      <span className="sr-only">
+        {coverage.matched} matched, {coverage.partial} studied, {coverage.gaps} not yet.
+      </span>
+      {parts.map(([kind, n]) => (
+        <span key={kind} className={`font-semibold ${signTone[kind]}`} aria-hidden="true">
+          {sign[kind]}
+          <span
+            className={animate ? "count-up" : undefined}
+            style={{ "--to": n } as React.CSSProperties}
+          >
+            {animate ? null : n}
+          </span>
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/* ---------- Coverage bar: one segment per requirement ---------- */
+
+function Bar({ coverage, animate }: { coverage: Coverage; animate: boolean }) {
   const total = coverage.recognised;
   const segments = useMemo(
     () => [
-      ...Array<string>(coverage.matched).fill("bg-accent"),
-      ...Array<string>(coverage.partial).fill("bg-accent/40"),
+      ...Array<string>(coverage.matched).fill("bg-add"),
+      ...Array<string>(coverage.partial).fill("bg-mod"),
       ...Array<string>(coverage.gaps).fill("bg-rule"),
     ],
     [coverage.matched, coverage.partial, coverage.gaps],
   );
+  if (total === 0) return null;
 
-  return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-      <p className="font-mono text-sm text-ink-muted">
-        <span className="sr-only">
-          {coverage.matched} matched, {coverage.partial} studied, {coverage.gaps} not yet.
-        </span>
-        <span aria-hidden="true">
-          {parts.map(([label, n], i) => (
-            <span key={label}>
-              {i > 0 && " · "}
-              <span className={i === 0 ? "font-medium text-ink" : undefined}>
-                {label}{" "}
-                <span
-                  className={animate ? "count-up" : undefined}
-                  style={{ "--to": n } as React.CSSProperties}
-                >
-                  {animate ? null : n}
-                </span>
-              </span>
-            </span>
-          ))}
-        </span>
-      </p>
-      {total > 0 && total <= 40 ? (
-        <div className="flex h-1.5 w-40 gap-[2px] sm:w-48" aria-hidden="true">
-          {segments.map((cls, i) => (
-            <span
-              key={i}
-              className={`h-full flex-1 rounded-[1px] ${cls} ${animate ? "seg-in" : ""}`}
-              style={{ "--i": i } as React.CSSProperties}
-            />
-          ))}
-        </div>
-      ) : (
-        total > 0 && (
-          <div
-            className="flex h-1.5 w-40 overflow-hidden rounded-full bg-rule sm:w-48"
-            aria-hidden="true"
-          >
-            <span
-              className="h-full bg-accent"
-              style={{ width: `${(coverage.matched / total) * 100}%` }}
-            />
-            <span
-              className="h-full bg-accent/40"
-              style={{ width: `${(coverage.partial / total) * 100}%` }}
-            />
-          </div>
-        )
-      )}
-    </div>
-  );
-}
-
-/* ---------- The posting with margin notes ---------- */
-
-interface Note {
-  match: SkillMatch<ClientSkill>;
-  first: number;
-}
-
-function Annotated({
-  result,
-  activeId,
-  onActive,
-  gaps,
-}: {
-  result: Result;
-  activeId: string | null;
-  onActive: (id: string | null) => void;
-  /** The "Not yet" ledger: under the posting on wide screens, last on narrow ones. */
-  gaps: React.ReactNode;
-}) {
-  // One note per matched or studied skill, in the order they appear in the posting.
-  const notes: Note[] = useMemo(
-    () =>
-      [...result.matched, ...result.partial]
-        .map((match) => ({ match, first: Math.min(...match.hits.map((h) => h.start)) }))
-        .sort((a, b) => a.first - b.first),
-    [result.matched, result.partial],
-  );
-
-  const docRef = useRef<HTMLDivElement>(null);
-  const columnRef = useRef<HTMLDivElement>(null);
-  const noteRefs = useRef(new Map<string, HTMLLIElement>());
-  const [layout, setLayout] = useState<{ tops: Record<string, number>; height: number } | null>(
-    null,
-  );
-
-  // Line each note up with the first place its skill appears in the posting,
-  // pushing it down only as far as needed to clear the note above.
-  const place = useCallback(() => {
-    const doc = docRef.current;
-    const column = columnRef.current;
-    if (!doc || !column || !window.matchMedia(MARGIN_QUERY).matches) {
-      setLayout(null);
-      return;
-    }
-    const origin = column.getBoundingClientRect().top;
-    const tops: Record<string, number> = {};
-    let floor = 0;
-    for (const { match } of notes) {
-      const id = match.skill.id;
-      const mark = doc.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
-      const el = noteRefs.current.get(id);
-      if (!mark || !el) continue;
-      const want = Math.max(0, mark.getBoundingClientRect().top - origin - 2);
-      const top = Math.max(want, floor);
-      tops[id] = Math.round(top);
-      floor = top + el.offsetHeight + 14;
-    }
-    setLayout((prev) => {
-      const height = Math.round(floor);
-      if (
-        prev &&
-        prev.height === height &&
-        Object.keys(tops).every((k) => prev.tops[k] === tops[k])
-      ) {
-        return prev;
-      }
-      return { tops, height };
-    });
-  }, [notes]);
-
-  useLayoutEffect(() => {
-    place();
-  }, [place, result.text]);
-
-  useEffect(() => {
-    const doc = docRef.current;
-    if (!doc) return;
-    const observer = new ResizeObserver(() => place());
-    observer.observe(doc);
-    const query = window.matchMedia(MARGIN_QUERY);
-    query.addEventListener("change", place);
-    void document.fonts?.ready.then(place);
-    return () => {
-      observer.disconnect();
-      query.removeEventListener("change", place);
-    };
-  }, [place]);
-
-  return (
-    <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
-      <div className="lg:col-span-7 lg:row-start-1">
-        <Posting ref={docRef} result={result} activeId={activeId} onActive={onActive} />
+  if (total > 40) {
+    return (
+      <div className="mt-4 flex h-1.5 w-56 overflow-hidden rounded-full bg-rule" aria-hidden="true">
+        <span className="h-full bg-add" style={{ width: `${(coverage.matched / total) * 100}%` }} />
+        <span className="h-full bg-mod" style={{ width: `${(coverage.partial / total) * 100}%` }} />
       </div>
-
-      <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
-        <h3 className="label">The evidence</h3>
-        <div ref={columnRef} className="relative mt-3">
-          <ul
-            aria-label="Evidence for each match, in the order it appears in the posting"
-            className={layout ? "relative" : "space-y-3"}
-            style={layout ? { height: layout.height } : undefined}
-          >
-            {notes.map(({ match }, i) => {
-              const id = match.skill.id;
-              const top = layout?.tops[id];
-              return (
-                <NoteCard
-                  key={id}
-                  ref={(el) => {
-                    if (el) noteRefs.current.set(id, el);
-                    else noteRefs.current.delete(id);
-                  }}
-                  match={match}
-                  index={i}
-                  top={top}
-                  active={activeId === id}
-                  onActive={onActive}
-                />
-              );
-            })}
-          </ul>
-        </div>
-      </div>
-
-      {gaps && <div className="self-start lg:col-span-7 lg:row-start-2">{gaps}</div>}
-    </div>
-  );
-}
-
-function NoteCard({
-  ref,
-  match,
-  index,
-  top,
-  active,
-  onActive,
-}: {
-  ref: (el: HTMLLIElement | null) => void;
-  match: SkillMatch<ClientSkill>;
-  index: number;
-  top: number | undefined;
-  active: boolean;
-  onActive: (id: string | null) => void;
-}) {
-  const { skill, hits } = match;
-  const found = foundAs(hits);
-  const studied = skill.depth === "study";
-  const placed = top !== undefined;
+    );
+  }
 
   return (
-    <li
-      ref={ref}
-      className={`note-in border-l-2 py-0.5 pl-4 transition-[border-color,background-color] duration-(--duration-fast) ${
-        active
-          ? "border-accent bg-surface"
-          : studied
-            ? "border-dotted border-accent"
-            : "border-rule"
-      } ${placed ? "absolute inset-x-0" : "relative"}`}
-      style={{ "--i": index, ...(placed ? { top } : {}) } as React.CSSProperties}
-      onMouseEnter={() => onActive(skill.id)}
-      onMouseLeave={() => onActive(null)}
-      onFocus={() => onActive(skill.id)}
-      onBlur={() => onActive(null)}
-    >
-      {placed && (
-        <span className="absolute top-[0.95rem] -left-10 h-px w-8 bg-accent" aria-hidden="true" />
-      )}
-      <p className="font-display text-lg leading-snug font-semibold tracking-tight">
-        {skill.label}
-      </p>
-      <p className="mt-0.5 text-xs text-ink-muted">
-        <span className={studied ? "" : "font-medium text-accent-ink"}>
-          {depthLabel[skill.depth]}
-        </span>
-        <span aria-hidden="true"> · </span>
-        <span className="sr-only">. </span>
-        in the posting as {found.map((f) => `“${f}”`).join(", ")}
-      </p>
-      <ul className="mt-1 space-y-0.5 text-sm leading-snug">
-        {skill.evidence.map((ev, i) => (
-          <li key={i}>
-            {ev.note}
-            {ev.href && ev.source && (
-              <>
-                {" "}
-                <a href={ev.href}>
-                  {ev.source}
-                  <span aria-hidden="true">{" "}→</span>
-                </a>
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
-    </li>
+    <div className="mt-4 flex h-1.5 w-56 gap-[2px] sm:w-64" aria-hidden="true">
+      {segments.map((cls, i) => (
+        <span
+          key={i}
+          className={`h-full flex-1 rounded-[1px] ${cls} ${animate ? "seg-in" : ""}`}
+          style={{ "--i": i } as React.CSSProperties}
+        />
+      ))}
+    </div>
   );
 }
 
@@ -399,7 +307,7 @@ function Actions({ summary, mailto }: { summary: () => string; mailto: string })
       <button
         type="button"
         onClick={copy}
-        className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper transition-[opacity,transform] duration-(--duration-fast) hover:opacity-90 active:scale-[0.98]"
+        className="rounded-md border border-field px-4 py-2 text-sm font-medium text-ink transition-[background-color,transform] duration-(--duration-fast) hover:bg-sunken active:scale-[0.98]"
       >
         {copyState === "copied"
           ? "Copied"
@@ -412,7 +320,7 @@ function Actions({ summary, mailto }: { summary: () => string; mailto: string })
       </p>
       <a
         href={mailto}
-        className="rounded-md border border-field px-4 py-2 text-sm font-medium text-ink no-underline transition-colors duration-(--duration-fast) hover:bg-surface"
+        className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent no-underline transition-opacity duration-(--duration-fast) hover:opacity-90"
       >
         Email me about this role
       </a>

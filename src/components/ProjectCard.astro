@@ -1,4 +1,8 @@
 ---
+/**
+ * A project as an editor pane: its path in the title bar, then name, summary
+ * and stack. The whole card is the link (via the heading's stretched ::after).
+ */
 import StatusBadge from "./StatusBadge.astro";
 import type { Project } from "../lib/schemas";
 
@@ -12,29 +16,37 @@ const { id, project, headingLevel = 3 } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 ---
 
-<article class="group relative flex flex-col rounded-lg bg-surface p-6 sm:p-7">
-  <StatusBadge status={project.status} nda={project.nda} />
-  <Heading class="mt-4 text-xl leading-snug">
-    <a
-      href={`/projects/${id}`}
-      class="text-ink no-underline after:absolute after:inset-0 after:rounded-lg after:content-['']"
+<article class="pane group relative flex w-full flex-col transition-[border-color,transform] duration-(--duration-base) ease-(--ease-out-soft) hover:border-field motion-safe:hover:-translate-y-0.5">
+  <div class="pane-bar justify-between">
+    <span class="truncate" aria-hidden="true">
+      projects/{id}
+    </span>
+    <span
+      class="shrink-0 text-accent-ink opacity-0 transition-opacity duration-(--duration-fast) group-hover:opacity-100"
+      aria-hidden="true"
     >
-      {project.name}
-    </a>
-  </Heading>
-  <p class="mt-2 text-sm text-ink-muted">{project.summary}</p>
-  {project.stack.length > 0 && (
-    <p class="mt-auto pt-5 text-xs text-ink-muted">
-      <span class="sr-only">Built with: </span>
-      {project.stack.join(" · ")}
-    </p>
-  )}
-  <span
-    class="absolute top-6 right-6 text-accent-ink opacity-0 transition-opacity duration-(--duration-fast) group-hover:opacity-100 sm:top-7 sm:right-7"
-    aria-hidden="true"
-  >
-    →
-  </span>
+      open →
+    </span>
+  </div>
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <StatusBadge status={project.status} nda={project.nda} />
+    <Heading class="mt-4 text-xl leading-snug">
+      <a
+        href={`/projects/${id}`}
+        class="text-ink no-underline after:absolute after:inset-0 after:rounded-[inherit] after:content-['']"
+      >
+        {project.name}
+      </a>
+    </Heading>
+    <p class="mt-2 text-sm text-ink-muted">{project.summary}</p>
+    {project.stack.length > 0 && (
+      <ul class="mt-auto flex flex-wrap gap-1.5 pt-5" role="list" aria-label="Built with">
+        {project.stack.map((tech) => (
+          <li class="rounded-sm bg-sunken px-2 py-0.5 font-mono text-xs text-ink-muted">{tech}</li>
+        ))}
+      </ul>
+    )}
+  </div>
 </article>
 
 <style>

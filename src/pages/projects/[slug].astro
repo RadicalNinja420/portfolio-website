@@ -43,9 +43,11 @@ const sections = arrangeSections(splitSections(project.rendered?.html ?? ""), {
 <BaseLayout title={p.name} description={p.summary}>
   <article class="page-x">
     <div class="mx-auto max-w-page pt-6 sm:pt-10">
-      <a href="/projects" class="text-sm">
-        <span aria-hidden="true">←</span> All projects
-      </a>
+      <nav aria-label="Breadcrumb" class="font-mono text-sm text-ink-muted">
+        <a href="/projects">projects</a>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">{project.id}</span>
+      </nav>
 
       <header class="mt-8 max-w-3xl">
         <StatusBadge status={p.status} nda={p.nda} />
@@ -53,7 +55,7 @@ const sections = arrangeSections(splitSections(project.rendered?.html ?? ""), {
         <p class="mt-4 text-lg">{p.summary}</p>
 
         {(p.statusNote || p.period || p.stack.length > 0) && (
-          <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4 text-sm">
+          <dl class="pane mt-8 grid gap-x-10 gap-y-4 p-5 text-sm sm:grid-cols-[repeat(auto-fit,minmax(10rem,auto))] sm:p-6">
             {p.statusNote && (
               <div>
                 <dt class="label">Where it's at</dt>

@@ -29,7 +29,8 @@ const city = profile.location.split(",")[0];
   <div class="page-x">
     <div class="mx-auto max-w-page pt-6 sm:pt-12">
       <header class="max-w-prose">
-        <h1 class="text-4xl">About</h1>
+        <p class="comment">about.md</p>
+        <h1 class="mt-2 text-4xl">About</h1>
         {profile.bio ? (
           <p id="story" class="mt-5 text-lg">
             {profile.bio}
@@ -42,7 +43,7 @@ const city = profile.location.split(",")[0];
         )}
         <p class="mt-4 text-ink-muted">
           Under each entry you'll see which skills it's evidence for. Those are the same links the
-          job matcher on the <a href="/">homepage</a> points to.
+          job matcher on the <a href="/#match">homepage</a> points to.
         </p>
       </header>
 

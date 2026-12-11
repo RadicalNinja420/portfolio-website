@@ -1,15 +1,28 @@
 ---
+/**
+ * Footer, styled as an editor's status bar: who and where on the left, how
+ * the site treats your data and how it's built on the right.
+ */
 import { getProfile } from "../lib/content";
 
 const profile = await getProfile();
 const year = new Date().getFullYear();
 ---
 
-<footer class="page-x mt-(--spacing-section)">
-  <div class="mx-auto flex max-w-page flex-col gap-3 border-t border-rule py-8 text-sm text-ink-muted sm:flex-row sm:items-baseline sm:justify-between">
-    <p>
-      © {year} {profile.name} · {profile.location}
-    </p>
-    <p>No analytics. No trackers. Nothing you paste here leaves your browser.</p>
+<footer class="mt-(--spacing-section) border-t border-rule bg-sunken">
+  <div class="page-x">
+    <div class="mx-auto flex max-w-page flex-col gap-x-6 gap-y-2 py-4 font-mono text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="inline-flex items-center gap-2">
+          <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>© {year}{" "}
+          {profile.name}
+        </span>
+        <span>{profile.location}</span>
+      </p>
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>No analytics. No trackers. Nothing you paste here leaves your browser.</span>
+        <span>Astro · TypeScript</span>
+      </p>
+    </div>
   </div>
 </footer>
