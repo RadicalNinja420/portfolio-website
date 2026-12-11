@@ -9,7 +9,13 @@ import { getProfile } from "../lib/content";
 
 const profile = await getProfile();
 
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+// Static builds (build.format "file") see "/projects.html" and "/index.html";
+// the dev server sees "/projects" and "/". Normalise both to "/projects", "/".
+const path =
+  Astro.url.pathname
+    .replace(/\.html$/, "")
+    .replace(/(^|\/)index$/, "")
+    .replace(/\/$/, "") || "/";
 const isCurrent = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
 ---
